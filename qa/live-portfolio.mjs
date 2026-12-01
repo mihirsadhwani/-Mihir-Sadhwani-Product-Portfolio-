@@ -15,7 +15,7 @@ page.on('pageerror',e=>errors.push(e.message.slice(0,250)));
 try{
 const response=await page.goto(BASE+urlPath,{waitUntil:'networkidle',timeout:30000});
 // Trigger native lazy images before checking naturalWidth; below-the-fold images are not broken.
-for(const img of await page.locator('img[src]').all()) { await img.scrollIntoViewIfNeeded(); await img.evaluate(el => el.decode().catch(()=>{})); }
+for(const img of await page.locator('img[src*="revenue-dashboard-illustrative.svg"]').all()) { await img.scrollIntoViewIfNeeded(); await Promise.race([img.evaluate(el => el.decode().catch(()=>{})), new Promise(resolve => setTimeout(resolve,3000))]); }
 await page.waitForTimeout(200);
 const info=await page.evaluate(()=>({bodyText:document.body?.innerText||'',viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,images:[...document.images].filter(i=>!i.complete||(i.getAttribute('src')&&!i.naturalWidth)).map(i=>i.getAttribute('src')),title:document.title}));
 const ok=response?.status()===200&&info.scrollWidth<=info.viewport+2&&info.bodyText.toLowerCase().includes(heading.toLowerCase())&&!info.images.length&&!errors.length;
@@ -26,6 +26,7 @@ if(name==='case-study'&&width===1440){const count=await page.locator('a[href="re
 if(name==='walkthrough'&&width===375){const tabs=page.locator('[data-tab]');const count=await tabs.count();check('walkthrough-five-tabs',count===5,{count});for(let i=0;i<Math.min(count,5);i++){await tabs.nth(i).click();const selected=await tabs.nth(i).getAttribute('aria-selected');const visible=await page.locator('[data-view].active').count();const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2);check('walkthrough-tab-'+(i+1),selected==='true'&&visible===1&&!overflow,{selected,visible,overflow});}}
 }catch(e){check(name+'@'+width,false,{error:String(e).slice(0,400)});}await context.close();}}
 const ctx=await browser.newContext({viewport:{width:1366,height:768}});const p=await ctx.newPage();
-try{const res=await p.goto(REPORT,{waitUntil:'domcontentloaded',timeout:25000});await p.waitForTimeout(2500);const body=await p.locator('body').innerText({timeout:5000}).catch(()=>'');report.anonymousPowerBI={httpStatus:res?.status(),url:p.url(),title:await p.title(),loginOrPermissionText:/sign in|log in|microsoft account|need permission|request access/i.test(body),note:'Anonymous probe only; eligibility controlled by Microsoft tenant'};await p.screenshot({path:'qa-output/powerbi-anonymous.png'}).catch(()=>{});}catch(e){report.anonymousPowerBI={error:String(e).slice(0,350),note:'Anonymous access not verified'};}await ctx.close();
+try{const res=await p.goto(REPORT,{waitUntil:'domcontentloaded',timeout:25000});await p.waitForTimeout(2500);const body=await p.locator('body').innerText({timeout:5000}).catch(()=>'');report.anonymousPowerBI={httpStatus:res?.status(),url:p.url(),title:await p.title(),loginOrPermissionText:/sign in|log in|microsoft account|need permission|request access/i.test(body),note:'Anonymous probe only; eligibility controlled by Microsoft tenant'};
+console.log('POWERBI ANONYMOUS PROBE '+JSON.stringify(report.anonymousPowerBI));await p.screenshot({path:'qa-output/powerbi-anonymous.png'}).catch(()=>{});}catch(e){report.anonymousPowerBI={error:String(e).slice(0,350),note:'Anonymous access not verified'};}await ctx.close();
 }finally{await browser.close();report.summary={passed:report.results.filter(x=>x.status==='PASS').length,failed:fails};await writeFile('qa-output/results.json',JSON.stringify(report,null,2));}
 if(fails)process.exitCode=1;
