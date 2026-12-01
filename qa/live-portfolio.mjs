@@ -1,0 +1,28 @@
+import { chromium } from 'playwright';
+import { mkdir, writeFile } from 'node:fs/promises';
+const BASE=(process.env.PORTFOLIO_URL||'https://mihirsadhwani.com').replace(/\/$/,'');
+const REPORT='https://app.powerbi.com/groups/bd6993b7-7fd4-477c-8eaf-295591d24dc1/reports/e624de42-0fa8-4b7b-8ede-8aa86fd3cc13';
+const pages=[['home','/','Projects & Case Studies'],['case-study','/revenue-funnel-intelligence.html','B2B Revenue Funnel'],['walkthrough','/revenue-intelligence-demo.html','Revenue Intelligence']];
+const widths=[320,375,768,1440];const report={checkedAt:new Date().toISOString(),site:BASE,results:[],anonymousPowerBI:null};let fails=0;
+await mkdir('qa-output',{recursive:true});
+function check(name,ok,info={}){const row={name,status:ok?'PASS':'FAIL',...info};report.results.push(row);console.log((ok?'PASS ':'FAIL ')+name+' '+JSON.stringify(info));if(!ok)fails++;}
+const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+try{
+for(const [name,urlPath,heading] of pages){
+for(const width of widths){
+const context=await browser.newContext({viewport:{width,height:900},deviceScaleFactor:1});const page=await context.newPage();const errors=[];
+page.on('pageerror',e=>errors.push(e.message.slice(0,250)));
+try{
+const response=await page.goto(BASE+urlPath,{waitUntil:'networkidle',timeout:30000});
+const info=await page.evaluate(()=>({bodyText:document.body?.innerText||'',viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,images:[...document.images].filter(i=>!i.complete||(i.getAttribute('src')&&!i.naturalWidth)).map(i=>i.getAttribute('src')),title:document.title}));
+const ok=response?.status()===200&&info.scrollWidth<=info.viewport+2&&info.bodyText.toLowerCase().includes(heading.toLowerCase())&&!info.images.length&&!errors.length;
+await page.screenshot({path:'qa-output/'+name+'-'+width+'.png',fullPage:true,animations:'disabled'});
+check(name+'@'+width,ok,{http:response?.status(),url:page.url(),viewport:info.viewport,scrollWidth:info.scrollWidth,brokenImages:info.images,errors,title:info.title});
+if(name==='home'&&width===1440){const count=await page.locator('a[href="revenue-funnel-intelligence.html"]').count();check('homepage-case-study-link',count>0,{count});}
+if(name==='case-study'&&width===1440){const count=await page.locator('a[href="revenue-intelligence-demo.html"]').count();check('case-study-demo-link',count>0,{count});check('case-study-synthetic-disclosure',info.bodyText.toLowerCase().includes('synthetic'));}
+if(name==='walkthrough'&&width===375){const tabs=page.locator('[data-tab]');const count=await tabs.count();check('walkthrough-five-tabs',count===5,{count});for(let i=0;i<Math.min(count,5);i++){await tabs.nth(i).click();const selected=await tabs.nth(i).getAttribute('aria-selected');const visible=await page.locator('[data-view].active').count();const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2);check('walkthrough-tab-'+(i+1),selected==='true'&&visible===1&&!overflow,{selected,visible,overflow});}}
+}catch(e){check(name+'@'+width,false,{error:String(e).slice(0,400)});}await context.close();}}
+const ctx=await browser.newContext({viewport:{width:1366,height:768}});const p=await ctx.newPage();
+try{const res=await p.goto(REPORT,{waitUntil:'domcontentloaded',timeout:25000});await p.waitForTimeout(2500);const body=await p.locator('body').innerText({timeout:5000}).catch(()=>'');report.anonymousPowerBI={httpStatus:res?.status(),url:p.url(),title:await p.title(),loginOrPermissionText:/sign in|log in|microsoft account|need permission|request access/i.test(body),note:'Anonymous probe only; eligibility controlled by Microsoft tenant'};await p.screenshot({path:'qa-output/powerbi-anonymous.png'}).catch(()=>{});}catch(e){report.anonymousPowerBI={error:String(e).slice(0,350),note:'Anonymous access not verified'};}await ctx.close();
+}finally{await browser.close();report.summary={passed:report.results.filter(x=>x.status==='PASS').length,failed:fails};await writeFile('qa-output/results.json',JSON.stringify(report,null,2));}
+if(fails)process.exitCode=1;
