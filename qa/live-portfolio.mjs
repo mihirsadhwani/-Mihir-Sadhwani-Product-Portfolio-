@@ -14,6 +14,9 @@ const context=await browser.newContext({viewport:{width,height:900},deviceScaleF
 page.on('pageerror',e=>errors.push(e.message.slice(0,250)));
 try{
 const response=await page.goto(BASE+urlPath,{waitUntil:'networkidle',timeout:30000});
+// Trigger native lazy images before checking naturalWidth; below-the-fold images are not broken.
+for(const img of await page.locator('img[src]').all()) { await img.scrollIntoViewIfNeeded(); await img.evaluate(el => el.decode().catch(()=>{})); }
+await page.waitForTimeout(200);
 const info=await page.evaluate(()=>({bodyText:document.body?.innerText||'',viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,images:[...document.images].filter(i=>!i.complete||(i.getAttribute('src')&&!i.naturalWidth)).map(i=>i.getAttribute('src')),title:document.title}));
 const ok=response?.status()===200&&info.scrollWidth<=info.viewport+2&&info.bodyText.toLowerCase().includes(heading.toLowerCase())&&!info.images.length&&!errors.length;
 await page.screenshot({path:'qa-output/'+name+'-'+width+'.png',fullPage:true,animations:'disabled'});
