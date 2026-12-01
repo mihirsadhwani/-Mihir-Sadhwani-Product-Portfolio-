@@ -1,0 +1,41 @@
+name: Public portfolio live browser QA
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/portfolio-live-qa.yml'
+      - 'qa/live-portfolio.mjs'
+      - 'index.html'
+      - 'revenue-funnel-intelligence.html'
+      - 'revenue-intelligence-demo.html'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live-browser-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser test dependency
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Test production domain on four screen widths
+        env:
+          PORTFOLIO_URL: https://mihirsadhwani.com
+        run: node qa/live-portfolio.mjs
+      - name: Save QA report and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-live-browser-qa
+          path: qa-output/
+          if-no-files-found: warn
+          retention-days: 14
