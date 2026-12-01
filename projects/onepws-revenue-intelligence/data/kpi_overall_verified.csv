@@ -1,0 +1,7 @@
+metric,denominator,numerator,rate_pct,cohort
+Qualified Meeting Booking Rate,334,36,10.78,60-day Jan-Aug
+Unique Prospect Response Rate,379,76,20.05,30-day Jan-Sep
+Positive Engagement Rate,379,30,7.92,30-day Jan-Sep
+Any Response-to-Meeting Booking Rate,72,23,31.94,60-day Jan-Aug
+Meeting Show Rate,153,102,66.67,Scheduled-month Jan-Oct
+Meeting-to-Opportunity Conversion Rate,64,17,26.56,60-day Jan-Aug
