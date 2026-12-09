@@ -1,0 +1,33 @@
+name: Public deployed products QA
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'qa/live-products.mjs'
+      - '.github/workflows/product-live-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  product-qa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Test deployed public applications
+        run: node qa/live-products.mjs
+      - name: Save results and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: product-live-qa
+          path: product-qa-output/
+          if-no-files-found: warn
+          retention-days: 14
