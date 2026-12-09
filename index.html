@@ -1468,6 +1468,17 @@
       padding: .75rem .9rem;
     }
 
+    .featured-revenue { flex: none; width: 100%; padding: clamp(1.25rem, 3vw, 2.25rem); }
+    .featured-revenue h3 { font-size: clamp(1.25rem, 2.8vw, 1.85rem); }
+    .featured-revenue .project-tagline { max-width: 850px; font-size: .95rem; }
+    .featured-revenue-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; }
+    .featured-revenue-stats > div { border: 1px solid var(--line); border-radius: 12px; padding: clamp(.75rem, 2vw, 1.2rem); background: var(--bg-soft); min-width: 0; }
+    .featured-revenue-stats strong { display: block; color: var(--ink); font-size: clamp(1.35rem, 3vw, 2.1rem); line-height: 1.2; font-weight: 500; }
+    .featured-revenue-stats span { display: block; font-size: .78rem; color: var(--mid); margin-top: .35rem; }
+    .featured-revenue .featured-revenue-primary { color: #fff; background: var(--ink); border-color: var(--ink); }
+    .featured-revenue .featured-revenue-primary:hover { color: var(--ink); background: #fff; }
+    @media (max-width: 620px) { .featured-revenue-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
     .doc-links {
       display: flex;
       gap: .4rem;
@@ -2544,7 +2555,40 @@
           <h2 class="section-title">Projects &amp; Case Studies</h2>
         </div>
 
-        <div class="built-label reveal"><svg class="i">
+        <div class="built-label reveal"><svg class="i"><use href="#i-bars" /></svg>Featured Project</div>
+        <article class="project-card spot reveal featured-revenue" aria-labelledby="featured-revenue-title">
+              <div class="project-header"><span class="tile sm"><svg class="i">
+                    <use href="#i-bars" />
+                  </svg></span><span class="project-type">Business Analytics · Decision Intelligence</span></div>
+              <h3 id="featured-revenue-title">B2B Revenue Funnel &amp; Conversion Intelligence</h3>
+              <p class="project-tagline">An end-to-end business analytics case study identifying conversion bottlenecks, measuring funnel efficiency and translating synthetic CRM data into actionable business recommendations.</p>
+              <div class="featured-revenue-stats" aria-label="Project scope"><div><strong>3,728</strong><span>Synthetic CRM records</span></div><div><strong>6</strong><span>Core KPIs</span></div><div><strong>65</strong><span>Data quality checks</span></div><div><strong>5</strong><span>Power BI pages</span></div></div>
+              <div class="tags"><span class="tag">SQL</span><span class="tag">Power BI</span><span class="tag">Cohort Analytics</span><span class="tag">Synthetic Data</span></div>
+              <div class="project-insight"><svg class="i">
+                  <use href="#i-bulb" />
+                </svg>
+                <div><strong>Key insight:</strong> Different conversion stages require different eligible cohorts to measure business performance accurately.</div>
+              </div>
+              <p class="project-tagline">My contribution: defined measurement rules, designed the synthetic data model, analysed conversion using SQL, developed the Power BI report and proposed testable business improvements.</p>
+              <div class="project-footer">
+                <div class="project-tools"><span class="cs-tool">SQLite</span><span class="cs-tool">Power BI</span><span class="cs-tool">Business Analytics</span></div>
+                <div class="doc-links">
+                  <a href="revenue-funnel-intelligence.html" class="doc-badge featured-revenue-primary">Full Case Study <svg class="i">
+                      <use href="#i-arrow-ur" />
+                    </svg></a>
+                  <a href="revenue-intelligence-demo.html" class="doc-badge">Dashboard Walkthrough <svg class="i"><use href="#i-arrow-ur" /></svg></a>
+                  <a href="https://github.com/mihirsadhwani/-Mihir-Sadhwani-Product-Portfolio-/tree/main/projects/onepws-revenue-intelligence"
+                    target="_blank" rel="noopener noreferrer" class="doc-badge">SQL &amp; Methods <svg class="i">
+                      <use href="#i-arrow-ur" />
+                    </svg></a>
+                  <a href="https://app.notion.com/p/42112ff2fe50817da12be45305ab2c30" target="_blank" rel="noopener noreferrer" class="doc-badge" aria-label="View complete Notion project documentation, phases 1 to 9">Notion Documentation <svg class="i">
+                      <use href="#i-arrow-ur" />
+                    </svg></a>
+                </div>
+              </div>
+            </article>
+
+                <div class="built-label second reveal"><svg class="i">
             <use href="#i-workflow" />
           </svg>Built &amp; Deployed</div>
         <div class="built-row">
@@ -2694,37 +2738,6 @@
           </div>
 
           <div class="car-track" id="carTrack">
-
-            <!-- FEATURED: self-initiated synthetic analytics case study -->
-            <div class="project-card spot">
-              <div class="project-header"><span class="tile sm"><svg class="i">
-                    <use href="#i-bars" />
-                  </svg></span><span class="project-type">Featured Case Study · SQL · Power BI</span></div>
-              <h3>B2B Revenue Funnel &amp; Conversion Intelligence</h3>
-              <p class="project-tagline">A 3,728-row synthetic CRM case study: cohort-safe KPIs, SQL analysis, and a five-page Power BI decision dashboard.</p>
-              <div class="tags"><span class="tag">SQL</span><span class="tag">Power BI</span><span class="tag">Cohort Analytics</span><span class="tag">Synthetic Data</span></div>
-              <div class="project-insight"><svg class="i">
-                  <use href="#i-bulb" />
-                </svg>
-                <div><strong>Key insight:</strong> Booking, attendance and opportunity conversion need different eligible cohorts. Six useful KPIs are not one sequential funnel.</div>
-              </div>
-              <div class="project-footer">
-                <div class="project-tools"><span class="cs-tool">SQLite</span><span class="cs-tool">Power BI</span><span class="cs-tool">Business Analytics</span></div>
-                <div class="doc-links">
-                  <a href="revenue-funnel-intelligence.html" class="doc-badge">Full Case Study <svg class="i">
-                      <use href="#i-arrow-ur" />
-                    </svg></a>
-                  <a href="https://github.com/mihirsadhwani/-Mihir-Sadhwani-Product-Portfolio-/tree/main/projects/onepws-revenue-intelligence"
-                    target="_blank" rel="noopener noreferrer" class="doc-badge">SQL &amp; Methods <svg class="i">
-                      <use href="#i-arrow-ur" />
-                    </svg></a>
-                  <a href="https://app.notion.com/p/42112ff2fe50817da12be45305ab2c30" target="_blank" rel="noopener noreferrer" class="doc-badge" aria-label="View complete Notion project documentation, phases 1 to 9">Notion Documentation <svg class="i">
-                      <use href="#i-arrow-ur" />
-                    </svg></a>
-                </div>
-              </div>
-            </div>
-
 
             <div class="project-card spot">
               <div class="project-header"><span class="tile sm"><svg class="i">
