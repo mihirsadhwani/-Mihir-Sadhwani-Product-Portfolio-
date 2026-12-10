@@ -41,7 +41,7 @@ async function claude(){
     const success=scope.getByText(/skill (?:has been |successfully )?(?:created|saved)|successfully created your skill/i).filter({visible:true});
     const matches=await success.allTextContents();
     if(reachedDecision&&matches.some(t=>!/^(skill created|skill saved)$/i.test(t.trim())&&t.length<500)){created=true;break}
-    const create=scope.getByRole('button',{name:/^(create (?:a |this |the )?skill(?: now)?|confirm creation|create & save skill|save skill|confirm & create|create skill .+|confirm|create|save|add skill|create & enable|create and save|create & use)$/i}).filter({visible:true}).last();
+    const create=scope.getByRole('button',{name:/^(create (?:a |this |the )?skill(?: now)?|confirm creation|create & save skill|save skill|confirm & create|create skill .+|confirm|create|save|add skill|create & enable|create and save|create & use|save & activate skill)$/i}).filter({visible:true}).last();
     if(inModal)record(app,'active modal '+scenario,'INFO',{text:(await modal.innerText()).slice(0,1200),buttons:await modal.locator('button:visible').allTextContents()});
     if(await create.count()&&await create.isEnabled()){
       reachedDecision=true;
