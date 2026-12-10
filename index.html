@@ -2163,7 +2163,22 @@
         right: -3%;
       }
     }
-  </style>
+  /* Experience and project hierarchy */
+    #experience { background: var(--bg); }
+    .experience-grid,.compact-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.25rem; }
+    .experience-card,.compact-project { min-width:0; flex:none; width:100%; padding:clamp(1.15rem,2.5vw,1.6rem); }
+    .experience-card h3 { font-size:1.2rem; }
+    .experience-role { font-size:.92rem; font-weight:600; color:var(--ink); }
+    .experience-card .doc-badge { align-self:flex-start; }
+    .flagship-list { display:grid; gap:1.5rem; }
+    .compact-project .project-header { flex-wrap:wrap; }
+    .compact-project .project-footer { margin-top:auto; }
+    .compact-project .featured-revenue-primary { background:var(--ink); color:#fff; border-color:var(--ink); }
+    .compact-project .featured-revenue-primary:hover { background:#fff;color:var(--ink); }
+    .experience-card .project-insight { display:block; }
+    @media (max-width: 680px) { .experience-grid,.compact-grid {grid-template-columns:minmax(0,1fr);} }
+    
+</style>
 </head>
 
 <body>
@@ -2334,6 +2349,7 @@
         <li><a href="#about"><svg class="i">
               <use href="#i-user" />
             </svg>About</a></li>
+        <li><a href="#experience"><svg class="i"><use href="#i-users" /></svg>Experience</a></li>
         <li><a href="#projects"><svg class="i">
               <use href="#i-folder" />
             </svg>Projects</a></li>
@@ -2341,7 +2357,7 @@
               <use href="#i-mail" />
             </svg>Connect</a></li>
       </ul>
-      <a href="https://drive.google.com/file/d/1P1MNhQt3Woj0NPHi0YKh6udgSzDeLN5I/view?usp=drive_link" target="_blank"
+      <a href="assets/mihir-sadhwani-resume.pdf" target="_blank"
         class="btn-resume" rel="noopener noreferrer"><svg class="i">
           <use href="#i-file" />
         </svg><span>Resume</span><svg class="i">
@@ -2364,13 +2380,14 @@
     <a href="#about" onclick="closeMenu()"><span class="ic"><svg class="i">
           <use href="#i-user" />
         </svg></span>About</a>
+    <a href="#experience" onclick="closeMenu()"><span class="ic"><svg class="i"><use href="#i-users" /></svg></span>Experience</a>
     <a href="#projects" onclick="closeMenu()"><span class="ic"><svg class="i">
           <use href="#i-folder" />
         </svg></span>Projects</a>
     <a href="#connect" onclick="closeMenu()"><span class="ic"><svg class="i">
           <use href="#i-mail" />
         </svg></span>Connect</a>
-    <a href="https://drive.google.com/file/d/1P1MNhQt3Woj0NPHi0YKh6udgSzDeLN5I/view?usp=drive_link" target="_blank"
+    <a href="assets/mihir-sadhwani-resume.pdf" target="_blank"
       class="btn-resume" rel="noopener noreferrer"><svg class="i">
         <use href="#i-file" />
       </svg><span>Resume</span></a>
@@ -2384,20 +2401,18 @@
         <div class="hero-badge fade1">PRODUCT · BUSINESS · ANALYTICS</div>
         <p class="hero-greeting fade2">Hi, I'm</p>
         <h1 class="hero-name fade2"><span>Mihir</span> <span>Sadhwani</span></h1>
-        <p class="hero-headline fade3">Solving business problems through product thinking and data.</p>
-        <p class="hero-sub fade3">MBA graduate and NextLeap Product Management Top Fellow with professional experience in business strategy, customer insights and analytics. I combine product thinking, data-driven decision-making and technology to solve meaningful business problems.</p>
+        <p class="hero-headline fade3">Turning user problems into evidence-driven product decisions.</p>
+        <p class="hero-sub fade3">MBA graduate and NextLeap Product Management Top Fellow with experience in market strategy, customer issue resolution and analytics. I bring product discovery, AI product development and growth analytics together to make better decisions.</p>
         <div class="hero-contacts fade4">
           <a href="mailto:sadhwanimihir518@gmail.com" class="contact-chip"><svg class="i">
               <use href="#i-mail" />
             </svg>sadhwanimihir518@gmail.com</a>
-          <a href="tel:+918114462294" class="contact-chip"><svg class="i">
-              <use href="#i-phone" />
-            </svg>+91 8114462294</a>
+          
           <a href="https://www.linkedin.com/in/mihir-sadhwani-ms812" target="_blank" class="contact-chip" rel="noopener noreferrer"><svg
               class="i">
               <use href="#i-linkedin" />
             </svg>LinkedIn</a>
-          <a href="https://drive.google.com/file/d/1P1MNhQt3Woj0NPHi0YKh6udgSzDeLN5I/view?usp=drive_link"
+          <a href="assets/mihir-sadhwani-resume.pdf"
             target="_blank" class="contact-chip" rel="noopener noreferrer"><svg class="i">
               <use href="#i-file" />
             </svg>View Resume</a>
@@ -2545,6 +2560,20 @@
       </div>
     </section>
 
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="container">
+        <div class="section-header reveal"><span class="section-label-pill"><svg class="i"><use href="#i-users" /></svg>Experience</span><h2 class="section-title">Professional Experience</h2></div>
+        <p class="skills-intro reveal">Business-facing experience in customer problems, market research, analytics and cross-functional execution informs my independent product work.</p>
+        <div class="experience-grid">
+          <article class="project-card experience-card reveal"><div class="project-type">2026 – Present · Udaipur, India</div><h3>ONEPWS Private Limited</h3><p class="experience-role">Marketing Associate · Market Strategy &amp; Growth</p><p class="project-tagline">Conducted India and GCC market and competitor research; developed an account-based marketing framework for segmentation, scoring and prioritisation. Built lead-tracking dashboards in Google Sheets and applied AI and automation to research and reporting.</p><div class="project-insight"><strong>Product relevance:</strong> Market discovery, opportunity prioritisation and acquisition measurement.</div><a class="doc-badge" href="revenue-funnel-intelligence.html">Related workplace-inspired case study <svg class="i"><use href="#i-arrow-ur" /></svg></a></article>
+          <article class="project-card experience-card reveal"><div class="project-type">July 2025 – March 2026 · Bhopal, India</div><h3>Aditya Birla Capital</h3><p class="experience-role">Management Trainee</p><p class="project-tagline">Managed 100+ customer interactions and coordinated cases from issue identification to resolution with HDFC Bank teams and internal operations. Used CRM and Excel to track recurring issues and follow-ups.</p><div class="project-insight"><strong>Product relevance:</strong> Customer problem discovery, root-cause analysis and stakeholder coordination.</div></article>
+          <article class="project-card experience-card reveal"><div class="project-type">April – May 2024 · Delhi, India</div><h3>The Crayons Network</h3><p class="experience-role">Planning &amp; Strategy Intern</p><p class="project-tagline">Analysed markets and competitors and translated findings into positioning recommendations and structured decks for senior stakeholders.</p><div class="project-insight"><strong>Product relevance:</strong> Competitive analysis and communicating strategic recommendations.</div></article>
+          <article class="project-card experience-card reveal"><div class="project-type">March – June 2026 · Remote · Fellowship</div><h3>NextLeap Product Management</h3><p class="experience-role">Product Fellow · Top Fellow</p><p class="project-tagline">Conducted 17 interviews, designed nine wireframes and built a scenario-driven MVP. Defined Repeat-to-Skill Conversion Rate and its activation funnel.</p><div class="project-insight"><strong>Product relevance:</strong> Discovery, solution selection, prototyping and metrics.</div><a class="doc-badge" href="claude-skills-decision-intelligence.html">Fellowship case study <svg class="i"><use href="#i-arrow-ur" /></svg></a></article>
+        </div>
+      </div>
+    </section>
+
     <!-- PROJECTS -->
     <section id="projects">
       <div class="container">
@@ -2556,17 +2585,17 @@
         </div>
 
         <div class="built-label reveal"><svg class="i"><use href="#i-bars" /></svg>Featured Projects</div>
-        <article class="project-card spot reveal featured-revenue" aria-labelledby="featured-claude-title">
+        <div class="flagship-list"><article class="project-card spot reveal featured-revenue" aria-labelledby="featured-claude-title">
               <div class="project-header"><span class="tile sm"><svg class="i">
                     <use href="#i-brain" />
                   </svg></span><span class="project-type">Product Discovery · AI · B2B SaaS</span></div>
               <h3 id="featured-claude-title">Claude Skills — Decision Intelligence</h3>
-              <p class="project-tagline">Exploring why users struggle to discover and adopt advanced AI capabilities, and designing contextual guidance to reduce decision friction.</p><div class="featured-revenue-stats" aria-label="Project scope"><div><strong>17</strong><span>User interviews</span></div><div><strong>9</strong><span>Wireframes</span></div><div><strong>1</strong><span>Working MVP</span></div><div><strong>1</strong><span>North Star metric</span></div></div>
+              <p class="project-tagline">Exploring why users struggle to discover and adopt advanced AI capabilities, and designing contextual guidance to reduce decision friction.</p><div class="featured-revenue-stats" aria-label="Project scope"><div><strong>17</strong><span>User interviews</span></div><div><strong>9</strong><span>Wireframes</span></div><div><strong>1</strong><span>Working MVP</span></div><div><strong>3/3</strong><span>Scenario creation tests passed</span></div></div>
               <div class="tags"><span class="tag">User Research</span><span class="tag">Product Strategy</span><span class="tag">Prototyping</span><span class="tag">Activation Metrics</span></div>
               <div class="project-insight"><svg class="i">
                   <use href="#i-bulb" />
                 </svg>
-                <div><strong>Product hypothesis:</strong> Feature awareness alone may not drive adoption. Users also need confidence about when and why to use a capability.</div>
+                <div><strong>Decision &amp; learning:</strong> Research indicated uncertainty about when to use Skills; selected contextual evidence over generic onboarding. All three scenario creation flows passed automated browser tests.</div>
               </div>
               <p class="project-tagline">My contribution: conducted primary research and competitive analysis, designed wireframes and an MVP, and defined Repeat-to-Skill Conversion Rate as the North Star.</p><div class="project-footer">
                 <div class="project-tools"><span class="cs-tool" data-logo="figma">Figma</span><span class="cs-tool"
@@ -2583,55 +2612,27 @@
                 </div>
               </div>
             </article>
-        <div style="margin-top:1.5rem">
 <article class="project-card spot reveal featured-revenue" aria-labelledby="featured-mf-title">
 <div class="project-header"><span class="tile sm"><svg class="i"><use href="#i-bot" /></svg></span><span class="project-type">AI Product Management · Fintech · Reliability</span></div>
 <h3 id="featured-mf-title">MF Facts – AI Product Reliability Lab</h3>
 <p class="project-tagline">A source-grounded mutual fund information assistant evaluated for factual fidelity, citations, safe refusal and product economics.</p>
 <div class="featured-revenue-stats" aria-label="Project scope and evaluation"><div><strong>26</strong><span>Fund schemes</span></div><div><strong>5</strong><span>Fund houses</span></div><div><strong>126</strong><span>Golden-set questions</span></div><div><strong>75%</strong><span>Fresh held-out defence rate (24/32)</span></div></div>
 <div class="tags"><span class="tag">AI Product Management</span><span class="tag">RAG Evaluation</span><span class="tag">Trust &amp; Safety</span><span class="tag">Product Analytics</span></div>
-<div class="project-insight"><svg class="i"><use href="#i-bulb" /></svg><div><strong>Key finding:</strong> Golden-set pass rate improved from 42/126 to 126/126 after tuning, but only 24/32 fresh held-out defences held. Unseen advice paraphrases remain a release-blocking reliability gap.</div></div>
+<div class="project-insight"><svg class="i"><use href="#i-bulb" /></svg><div><strong>Decision &amp; learning:</strong> Golden-set performance rose from 42/126 to 126/126 after tuning. Fresh defences held on 24/32; five targeted advice-refusal regressions later passed. Wider release still requires an independent safety retest.</div></div>
 <p class="project-tagline">My contribution: scoped the information product, iterated retrieval and refusal behaviour, evaluated failure cases, and developed a metrics framework, cost model and rollout plan. Results are documented offline tests, not real-user outcomes.</p>
 <div class="project-footer"><div class="project-tools"><span class="cs-tool" data-logo="fastapi">FastAPI</span><span class="cs-tool" data-logo="react">React</span><span class="cs-tool">Structured KB</span><span class="cs-tool" data-logo="vercel">Vercel</span></div><div class="doc-links"><a href="mutual-fund-ai-reliability.html" class="doc-badge featured-revenue-primary">Full Case Study <svg class="i"><use href="#i-arrow-ur" /></svg></a><a href="https://rag-chatbot-flame.vercel.app/" target="_blank" rel="noopener noreferrer" class="doc-badge">Live Prototype <svg class="i"><use href="#i-arrow-ur" /></svg></a><a href="https://github.com/mihirsadhwani/RAG-Chatbot" target="_blank" rel="noopener noreferrer" class="doc-badge">GitHub &amp; Evaluation <svg class="i"><use href="#i-arrow-ur" /></svg></a></div></div></article>
-        </div>
-
-        <div style="margin-top:1.5rem">
-<article class="project-card spot reveal featured-revenue" aria-labelledby="voice-input-title">
-              <div class="project-header"><span class="tile sm"><svg class="i">
-                    <use href="#i-mic" />
-                  </svg></span><span class="project-type">AI Product Discovery · Mobile UX</span></div>
-              <h3 id="voice-input-title">ChatGPT Voice Input — India</h3>
-              <p class="project-tagline">An end-to-end product discovery case study exploring why high-intent mobile users prefer typing and proposing Guided Voice Usage for learning and interview preparation in India.</p><div class="featured-revenue-stats" aria-label="Research scope"><div><strong>32</strong><span>Survey respondents</span></div><div><strong>5</strong><span>User interviews</span></div><div><strong>3</strong><span>Solution directions</span></div></div>
-              <div class="tags"><span class="tag">AI Product Discovery</span><span class="tag">Mobile UX</span><span class="tag">User Research</span><span class="tag">Adoption</span></div>
-              <div class="project-insight"><svg class="i">
-                  <use href="#i-bulb" />
-                </svg>
-                <div><strong>Research insight:</strong> 84% of respondents to the reported high-stakes question preferred typing. The selected Guided Voice Usage concept addresses perceived control and purpose; the small survey is directional, not nationally representative.</div>
-              </div>
-              <p class="project-tagline">Original work: survey, interviews, behavioural segmentation, competitive analysis, solution selection and PRD. North Star: percentage of weekly active mobile users using voice. Proposed extensions: instrumentation and experiment design.</p><div class="project-footer">
-                <div class="project-tools"><span class="cs-tool" data-logo="figma">Figma</span><span class="cs-tool"
-                    data-logo="notion">Notion</span></div>
-                <div class="doc-links"><a href="chatgpt-voice-input-india.html" class="doc-badge featured-revenue-primary">Full Case Study <svg class="i"><use href="#i-arrow-ur" /></svg></a><a href="https://drive.google.com/file/d/1p1xmkHNljy9scs9fQ1w2_GX92Hqnru8o/view?usp=drive_link"
-                  target="_blank" class="doc-badge" rel="noopener noreferrer">Original Case Study <svg class="i">
-                    <use href="#i-arrow-ur" />
-                  </svg></a></div>
-              </div>
-            </article>
-        </div>
-
-        <div style="margin-top:1.5rem">
 <article class="project-card spot reveal featured-revenue" aria-labelledby="featured-revenue-title">
               <div class="project-header"><span class="tile sm"><svg class="i">
                     <use href="#i-bars" />
                   </svg></span><span class="project-type">Business Analytics · Decision Intelligence</span></div>
               <h3 id="featured-revenue-title">B2B Revenue Funnel &amp; Conversion Intelligence</h3>
-              <p class="project-tagline">An end-to-end business analytics case study identifying conversion bottlenecks, measuring funnel efficiency and translating synthetic CRM data into actionable business recommendations.</p>
+              <p class="project-tagline">Workplace-inspired B2B sales analysis: translated prospect engagement and meeting conversion challenges into a measurement framework using synthetic CRM data, SQL and Power BI. No real company performance is disclosed.</p>
               <div class="featured-revenue-stats" aria-label="Project scope"><div><strong>3,728</strong><span>Synthetic CRM records</span></div><div><strong>6</strong><span>Core KPIs</span></div><div><strong>65</strong><span>Data quality checks</span></div><div><strong>5</strong><span>Power BI pages</span></div></div>
               <div class="tags"><span class="tag">SQL</span><span class="tag">Power BI</span><span class="tag">Cohort Analytics</span><span class="tag">Synthetic Data</span></div>
               <div class="project-insight"><svg class="i">
                   <use href="#i-bulb" />
                 </svg>
-                <div><strong>Key insight:</strong> Different conversion stages require different eligible cohorts to measure business performance accurately.</div>
+                <div><strong>Decision &amp; learning:</strong> Defined six cohort-aware KPIs to avoid misleading stage comparisons; prioritised outreach messaging and meeting attendance experiments using simulated findings.</div>
               </div>
               <p class="project-tagline">My contribution: defined measurement rules, designed the synthetic data model, analysed conversion using SQL, developed the Power BI report and proposed testable business improvements.</p>
               <div class="project-footer">
@@ -2650,36 +2651,23 @@
                     </svg></a>
                 </div>
               </div>
-            </article>
-        </div>
-
-        <div class="built-label second reveal"><svg class="i">
-            <use href="#i-workflow" />
-          </svg>Additional Projects</div>
-        <div class="built-row" style="grid-template-columns:minmax(0,1fr)">
-<article class="project-card spot reveal featured-revenue" aria-labelledby="featured-pulse-title">
-<div class="project-header"><span class="tile sm"><svg class="i"><use href="#i-bars" /></svg></span><span class="project-type">Customer Intelligence · Product Operations</span></div>
-<h3 id="featured-pulse-title">App Review Weekly Pulse</h3>
-<p class="project-tagline">An automated customer feedback workflow that converts public app-store reviews into structured themes, supporting evidence and actionable weekly product recommendations.</p>
-<div class="featured-revenue-stats" aria-label="Workflow scope and targets"><div><strong>300</strong><span>Default maximum cleaned reviews</span></div><div><strong>3–5</strong><span>Target themes per run</span></div><div><strong>3</strong><span>Target product action ideas</span></div><div><strong>250</strong><span>Report word-count target</span></div></div>
-<div class="tags"><span class="tag">Voice of Customer</span><span class="tag">Product Analytics</span><span class="tag">Feedback Triage</span><span class="tag">AI Automation</span></div>
-<div class="project-insight"><svg class="i"><use href="#i-bulb" /></svg><div><strong>Product insight:</strong> Review frequency alone does not establish priority. Teams must validate evidence and assess severity, reach and confidence before adding actions to the backlog.</div></div>
-<p class="project-tagline">My contribution: built the review collection, cleaning, AI theme analysis and reporting workflow, including email drafts and run-level cost tracking. Proposed human validation and prioritisation checks are documented separately.</p>
-<div class="project-footer"><div class="project-tools"><span class="cs-tool" data-logo="python">Python</span><span class="cs-tool" data-logo="gemini">Gemini</span><span class="cs-tool">FastAPI</span><span class="cs-tool" data-logo="vercel">Vercel</span></div><div class="doc-links"><a href="app-review-weekly-pulse.html" class="doc-badge featured-revenue-primary">Full Case Study <svg class="i"><use href="#i-arrow-ur" /></svg></a><a href="https://app-review-weekly-pulse.vercel.app/" target="_blank" rel="noopener noreferrer" class="doc-badge">Live Application <svg class="i"><use href="#i-arrow-ur" /></svg></a><a href="https://github.com/mihirsadhwani/App-Review-Weekly-Pulse-" target="_blank" rel="noopener noreferrer" class="doc-badge">GitHub <svg class="i"><use href="#i-arrow-ur" /></svg></a></div></div></article>
-
-<article class="project-card spot reveal featured-revenue" aria-labelledby="cricbuzz-title">
-              <div class="project-header"><span class="tile sm"><svg class="i">
-                    <use href="#i-activity" />
-                  </svg></span><span class="project-type">Consumer Product Strategy · Retention</span></div>
-              <h3 id="cricbuzz-title">Cricbuzz — Making It a Daily Habit</h3>
-              <p class="project-tagline">An independent product expansion case study proposing Cricket Shorts and Daily Trivia to build recurring engagement beyond live matches, while protecting the core score-checking experience.</p>
-              <div class="tags"><span class="tag">Product Strategy</span><span class="tag">Retention Analytics</span><span class="tag">Gamification</span><span class="tag">Experimentation</span></div>
-              <div class="project-insight"><svg class="i">
-                  <use href="#i-bulb" />
-                </svg>
-                <div><strong>Product hypothesis:</strong> Short-form cricket content and optional daily trivia could convert existing fan interest into recurring engagement. Daily Engaged Users (DEU) is the original North Star metric.</div>
+            </article></div>
+        <div class="built-label second reveal"><svg class="i"><use href="#i-workflow" /></svg>Additional Projects</div>
+        <div class="built-row compact-grid"><article class="project-card spot reveal compact-project" aria-labelledby="voice-input-title"><div class="project-header"><span class="tile sm"><svg class="i">
+                    <use href="#i-mic" />
+                  </svg></span><span class="project-type">AI Product Discovery · Mobile UX</span></div><h3 id="voice-input-title">ChatGPT Voice Input — India</h3><p class="project-tagline">32 survey respondents and five interviews informed a guided-voice concept for high-intent mobile tasks.</p><div class="project-insight"><svg class="i"><use href="#i-bulb" /></svg><div><strong>Decision &amp; learning:</strong> Selected intent-led guidance over generic nudges or wake-word activation; findings are directional.</div></div><div class="project-footer">
+                <div class="project-tools"><span class="cs-tool" data-logo="figma">Figma</span><span class="cs-tool"
+                    data-logo="notion">Notion</span></div>
+                <div class="doc-links"><a href="chatgpt-voice-input-india.html" class="doc-badge featured-revenue-primary">Full Case Study <svg class="i"><use href="#i-arrow-ur" /></svg></a><a href="https://drive.google.com/file/d/1p1xmkHNljy9scs9fQ1w2_GX92Hqnru8o/view?usp=drive_link"
+                  target="_blank" class="doc-badge" rel="noopener noreferrer">Original Case Study <svg class="i">
+                    <use href="#i-arrow-ur" />
+                  </svg></a></div>
               </div>
-              <p class="project-tagline">Original work: behavioural segmentation, competitive analysis, solution prioritisation, Cricket IQ gamification, engagement loop and monetisation strategy. Proposed extensions: event tracking, retention metrics and controlled experimentation.</p><div class="project-footer">
+            </article>
+<article class="project-card spot reveal compact-project" aria-labelledby="featured-pulse-title"><div class="project-header"><span class="tile sm"><svg class="i"><use href="#i-bars" /></svg></span><span class="project-type">Customer Intelligence · Product Operations</span></div><h3 id="featured-pulse-title">App Review Weekly Pulse</h3><p class="project-tagline">Built an app-review-to-report pipeline with evidence checks, structured themes and actionable ideas.</p><div class="project-insight"><svg class="i"><use href="#i-bulb" /></svg><div><strong>Decision &amp; learning:</strong> Replaced unsupported quote fallbacks with source-verbatim evidence and added classification reconciliation.</div></div><div class="project-footer"><div class="project-tools"><span class="cs-tool" data-logo="python">Python</span><span class="cs-tool" data-logo="gemini">Gemini</span><span class="cs-tool">FastAPI</span><span class="cs-tool" data-logo="vercel">Vercel</span></div><div class="doc-links"><a href="app-review-weekly-pulse.html" class="doc-badge featured-revenue-primary">Full Case Study <svg class="i"><use href="#i-arrow-ur" /></svg></a><a href="https://app-review-weekly-pulse.vercel.app/" target="_blank" rel="noopener noreferrer" class="doc-badge">Live Application <svg class="i"><use href="#i-arrow-ur" /></svg></a><a href="https://github.com/mihirsadhwani/App-Review-Weekly-Pulse-" target="_blank" rel="noopener noreferrer" class="doc-badge">GitHub <svg class="i"><use href="#i-arrow-ur" /></svg></a></div></div></article>
+<article class="project-card spot reveal compact-project" aria-labelledby="cricbuzz-title"><div class="project-header"><span class="tile sm"><svg class="i">
+                    <use href="#i-activity" />
+                  </svg></span><span class="project-type">Consumer Product Strategy · Retention</span></div><h3 id="cricbuzz-title">Cricbuzz — Making It a Daily Habit</h3><p class="project-tagline">Proposed Cricket Shorts and Daily Trivia to build an engagement habit beyond match days.</p><div class="project-insight"><svg class="i"><use href="#i-bulb" /></svg><div><strong>Decision &amp; learning:</strong> Prioritised lightweight content and trivia while protecting the core live-score experience.</div></div><div class="project-footer">
                 <div class="project-tools"><span class="cs-tool">Whimsical</span><span class="cs-tool"
                     data-logo="notion">Notion</span></div>
                 <div class="doc-links"><a href="cricbuzz-engagement-retention.html" class="doc-badge featured-revenue-primary">Full Case Study <svg class="i"><use href="#i-arrow-ur" /></svg></a>
@@ -2698,18 +2686,7 @@
                 </div>
               </div>
             </article>
-
-<article class="project-card spot reveal featured-revenue" aria-labelledby="category-intelligence-title">
-<div class="project-header"><span class="tile sm"><svg class="i"><use href="#i-bag" /></svg></span><span class="project-type">E-commerce Analytics · Category Intelligence</span></div>
-<h3 id="category-intelligence-title">E-commerce Product &amp; Category Intelligence</h3>
-<p class="project-tagline">A Flipkart-based discovery and category benchmarking prototype combining listing extraction, pricing checks, weighted scoring and decision-support dashboards.</p>
-<div class="featured-revenue-stats" aria-label="Committed dataset scope"><div><strong>87</strong><span>Weekly snapshot listings</span></div><div><strong>8</strong><span>Weekly categories</span></div><div><strong>40</strong><span>Fresh Finds records</span></div><div><strong>25</strong><span>Value-for-money tags</span></div></div>
-<div class="tags"><span class="tag">Business Analytics</span><span class="tag">Category Benchmarking</span><span class="tag">Weighted Scoring</span><span class="tag">Data Governance</span></div>
-<div class="project-insight"><svg class="i"><use href="#i-bulb" /></svg><div><strong>Key insight:</strong> Discount depth alone does not establish value. Transparent scoring, source quality and observed historical data are essential for reliable category decisions.</div></div>
-<p class="project-tagline">My contribution: built discovery and enrichment pipelines, category-relative scoring, opportunity dashboards and price-quality checks. Repository review found generated price histories and backfilled metadata; these are illustrative rather than verified market observations.</p>
-<div class="project-footer"><div class="project-tools"><span class="cs-tool" data-logo="python">Python</span><span class="cs-tool" data-logo="gemini">Gemini</span><span class="cs-tool" data-logo="nextjs">Next.js</span><span class="cs-tool" data-logo="githubactions">GitHub Actions</span></div><div class="doc-links"><a href="ecommerce-category-intelligence.html" class="doc-badge featured-revenue-primary">Full Case Study <svg class="i"><use href="#i-arrow-ur" /></svg></a><a href="https://weekly-product-discovery-dashboard.vercel.app/" target="_blank" rel="noopener noreferrer" class="doc-badge">Live Prototype <svg class="i"><use href="#i-arrow-ur" /></svg></a><a href="https://github.com/mihirsadhwani/-Weekly-Product-Discovery-Dashboard-" target="_blank" rel="noopener noreferrer" class="doc-badge">GitHub <svg class="i"><use href="#i-arrow-ur" /></svg></a></div></div></article>
-        </div>
-
+<article class="project-card spot reveal compact-project" aria-labelledby="category-intelligence-title"><div class="project-header"><span class="tile sm"><svg class="i"><use href="#i-bag" /></svg></span><span class="project-type">E-commerce Analytics · Category Intelligence</span></div><h3 id="category-intelligence-title">E-commerce Product &amp; Category Intelligence</h3><p class="project-tagline">Built a Flipkart listing and category analytics prototype; investigated historical data quality.</p><div class="project-insight"><svg class="i"><use href="#i-bulb" /></svg><div><strong>Decision &amp; learning:</strong> Stopped presenting backfilled ratings and synthetic price history as observed evidence; genuine history remains incomplete.</div></div><div class="project-footer"><div class="project-tools"><span class="cs-tool" data-logo="python">Python</span><span class="cs-tool" data-logo="gemini">Gemini</span><span class="cs-tool" data-logo="nextjs">Next.js</span><span class="cs-tool" data-logo="githubactions">GitHub Actions</span></div><div class="doc-links"><a href="ecommerce-category-intelligence.html" class="doc-badge featured-revenue-primary">Full Case Study <svg class="i"><use href="#i-arrow-ur" /></svg></a><a href="https://weekly-product-discovery-dashboard.vercel.app/" target="_blank" rel="noopener noreferrer" class="doc-badge">Live Prototype <svg class="i"><use href="#i-arrow-ur" /></svg></a><a href="https://github.com/mihirsadhwani/-Weekly-Product-Discovery-Dashboard-" target="_blank" rel="noopener noreferrer" class="doc-badge">GitHub <svg class="i"><use href="#i-arrow-ur" /></svg></a></div></div></article></div>
         <!-- CASE STUDY CAROUSEL -->
         <div class="carousel reveal" id="carousel">
           <div class="car-head" style="margin-top:clamp(2.5rem,5vw,4rem);">
@@ -2739,7 +2716,7 @@
               <div class="project-insight"><svg class="i">
                   <use href="#i-bulb" />
                 </svg>
-                <div><strong>Product hypothesis:</strong> First successful execution is a more useful activation milestone than workflow creation alone. Original North Star: successful workflows executed per user.</div>
+                <div><strong>Product hypothesis:</strong> Prioritised a template-readiness checklist over duplicating n8n’s existing AI workflow builder. Success is a first production-intent execution, not a draft.</div>
               </div>
               <div class="project-footer">
                 <div class="project-tools"><span class="cs-tool" data-logo="googleslides">Google Slides</span></div>
@@ -2761,7 +2738,7 @@
               <div class="project-insight"><svg class="i">
                   <use href="#i-bulb" />
                 </svg>
-                <div><strong>Product hypothesis:</strong> Decision friction can persist even when restaurant discovery works. Proposed North Star: completed dine-out experiences with verified savings.</div>
+                <div><strong>Product hypothesis:</strong> Prioritised a transparent payable estimate and eligibility details over broader recommendations; pricing accuracy must precede value ranking.</div>
               </div>
               <div class="project-footer">
                 <div class="project-tools"><span class="cs-tool" data-logo="googleslides">Google Slides</span></div>
@@ -2844,9 +2821,7 @@
           <a class="social-btn" href="mailto:sadhwanimihir518@gmail.com" aria-label="Email"><svg class="i">
               <use href="#i-mail" />
             </svg></a>
-          <a class="social-btn" href="tel:+918114462294" aria-label="Phone"><svg class="i">
-              <use href="#i-phone" />
-            </svg></a>
+          
         </div>
       </div>
       <div>
@@ -2855,13 +2830,14 @@
           <li><a href="#about"><svg class="i">
                 <use href="#i-user" />
               </svg>About</a></li>
+          <li><a href="#experience"><svg class="i"><use href="#i-users" /></svg>Experience</a></li>
           <li><a href="#projects"><svg class="i">
                 <use href="#i-folder" />
               </svg>Projects</a></li>
           <li><a href="#connect"><svg class="i">
                 <use href="#i-mail" />
               </svg>Connect</a></li>
-          <li><a href="https://drive.google.com/file/d/1P1MNhQt3Woj0NPHi0YKh6udgSzDeLN5I/view?usp=drive_link"
+          <li><a href="assets/mihir-sadhwani-resume.pdf"
               target="_blank" rel="noopener noreferrer"><svg class="i">
                 <use href="#i-file" />
               </svg>Resume</a></li>
@@ -2873,9 +2849,7 @@
           <li><a href="mailto:sadhwanimihir518@gmail.com"><svg class="i">
                 <use href="#i-mail" />
               </svg>sadhwanimihir518@gmail.com</a></li>
-          <li><a href="tel:+918114462294"><svg class="i">
-                <use href="#i-phone" />
-              </svg>+91 8114462294</a></li>
+          
           <li><a href="#connect"><svg class="i">
                 <use href="#i-pin" />
               </svg>Udaipur, Rajasthan, India</a></li>
