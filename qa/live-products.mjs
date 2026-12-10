@@ -40,7 +40,7 @@ async function claude(){
     const scope=inModal?modal:page;
     const success=scope.getByText(/skill (?:has been |successfully )?(?:created|saved)|successfully created your skill/i).filter({visible:true});
     const matches=await success.allTextContents();
-    if(reachedDecision&&matches.some(t=>!/^(skill created|skill saved)$/i.test(t.trim())&&t.length<500)){created=true;break}
+    if(reachedDecision&&!inModal){const activated=page.getByRole('button',{name:/^\s*▶\s*(?:run|extract|analy[sz]e|compare)\b/i}).filter({visible:true}).first();if(await activated.count()&&await activated.isEnabled()){created=true;record(app,'activated control '+scenario,'INFO',{label:await activated.innerText()});break}}
     const create=scope.getByRole('button',{name:/^(create (?:a |this |the )?skill(?: now)?|confirm creation|create & save skill|save skill|confirm & create|create skill .+|confirm|create|save|add skill|create & enable|create and save|create & use|save & activate skill)$/i}).filter({visible:true}).last();
     if(inModal)record(app,'active modal '+scenario,'INFO',{text:(await modal.innerText()).slice(0,1200),buttons:await modal.locator('button:visible').allTextContents()});
     if(await create.count()&&await create.isEnabled()){
@@ -56,7 +56,17 @@ async function claude(){
       }
       await page.waitForTimeout(1200);const after=await page.locator('body').innerText();
       const terminal=/(?:skill (?:has been |successfully )?created|successfully created|skill saved|saved to your skills)/i.test(after.slice(-1800));
-      if(inModal&&after!==text&&terminal){created=true;break}progressed++;continue;
+      // The scenario-specific run button is the durable activation evidence;
+      // confirmation toasts may disappear before the next polling interval.
+      if(inModal){
+        const runButton=page.getByRole('button',{name:/^\s*▶\s*(?:run|extract|analy[sz]e|compare)\b/i}).filter({visible:true}).first();
+        if(await runButton.count()&&await runButton.isEnabled()){
+          const modalClosed=!(await modal.count());
+          if(modalClosed){created=true;record(app,'activated control '+scenario,'INFO',{label:await runButton.innerText()});break}
+        }
+        if(after!==text&&terminal&&!(await modal.count())){created=true;break}
+      }
+      progressed++;continue;
     }
     const next=scope.getByRole('button',{name:/^(next|continue|run again|simulate next run|show evidence|view evidence|view (?:skill|details|roi|recommendation|analysis)|preview skill|review skill|try again|see (?:details|recommendation|analysis)|view breakdown|see savings)$/i}).filter({visible:true}).first();
     if(await next.count()&&await next.isEnabled()){await next.click();progressed++;continue}
