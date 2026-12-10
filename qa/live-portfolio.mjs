@@ -15,9 +15,18 @@ page.on('pageerror',e=>errors.push(e.message.slice(0,250)));
 try{
 const response=await page.goto(BASE+urlPath,{waitUntil:'networkidle',timeout:30000});
 // Trigger native lazy images before checking naturalWidth; below-the-fold images are not broken.
-for(const img of await page.locator('img[src]').all()) { await img.scrollIntoViewIfNeeded(); await Promise.race([img.evaluate(el => el.decode().catch(()=>{})), new Promise(resolve => setTimeout(resolve,5000))]); }
+// Eager-load every image in the browser itself: unlike Playwright's scrolling action,
+ // this does not require a continuously animated portrait to become stationary.
+await page.evaluate(async () => {
+  const images = [...document.images].filter(img => img.hasAttribute('src') || img.hasAttribute('srcset'));
+  for (const img of images) img.loading = 'eager';
+  await Promise.race([
+    Promise.allSettled(images.map(img => img.decode())),
+    new Promise(resolve => setTimeout(resolve, 8000))
+  ]);
+});
 await page.waitForTimeout(200);
-const info=await page.evaluate(()=>({bodyText:document.body?.innerText||'',viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,images:[...document.images].filter(i=>!i.complete||(i.getAttribute('src')&&!i.naturalWidth)).map(i=>i.getAttribute('src')),title:document.title}));
+const info=await page.evaluate(()=>({bodyText:document.body?.innerText||'',viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,images:[...document.images].filter(i=>(i.hasAttribute('src')||i.hasAttribute('srcset'))&&(!i.complete||!i.naturalWidth)).map(i=>i.getAttribute('src')),title:document.title}));
 const ok=response?.status()===200&&info.scrollWidth<=info.viewport+2&&info.bodyText.toLowerCase().includes(heading.toLowerCase())&&!info.images.length&&!errors.length;
 await page.screenshot({path:'qa-output/'+name+'-'+width+'.png',fullPage:true,animations:'disabled'});
 check(name+'@'+width,ok,{http:response?.status(),url:page.url(),viewport:info.viewport,scrollWidth:info.scrollWidth,brokenImages:info.images,errors,title:info.title});
