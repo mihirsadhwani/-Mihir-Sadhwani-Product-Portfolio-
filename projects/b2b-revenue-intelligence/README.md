@@ -2,7 +2,7 @@
 
 **SQL · Power BI · Cohort Analytics · Growth Strategy**
 
-> **Portfolio case study using 100% synthetic CRM data.** No figures in this project represent actual ONEPWS revenue, customer behavior, marketing outcomes, or verified conversion rates. The case study demonstrates a reproducible analytical approach, not an implemented sales intervention.
+> **Portfolio case study using 100% synthetic CRM data.** No figures in this project represent actual employer revenue, customer behavior, marketing outcomes, or verified conversion rates. The case study demonstrates a reproducible analytical approach, not an implemented sales intervention.
 
 ## Business challenge
 
@@ -79,4 +79,4 @@ docs/
 
 ## Data integrity and limitations
 
-All CRM organizations/contacts are fictional. The synthetic dataset is internally consistent but was **not calibrated to actual ONEPWS behavior**. The original Phase 4 audit retained two overdue On Hold review items. The PostgreSQL variant was prepared separately, but execution on the owner's PostgreSQL connection is unverified. Scripts here are SQLite tested. The report is not a live CRM feed.
+All CRM organizations/contacts are fictional. The synthetic dataset is internally consistent but was **not calibrated to actual employer behaviour**. The original Phase 4 audit retained two overdue On Hold review items. The PostgreSQL variant was prepared separately, but execution on the owner's PostgreSQL connection is unverified. Scripts here are SQLite tested. The report is not a live CRM feed.
