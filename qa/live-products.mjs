@@ -35,10 +35,14 @@ async function claude(){
     const text=await page.locator('body').innerText();
     const controls=await page.locator('button:visible').evaluateAll(bs=>bs.filter(b=>!b.disabled).map(b=>({text:(b.innerText||b.getAttribute('aria-label')||'').trim()})).filter(x=>x.text).slice(-30));
     log.push({step:i,controls,excerpt:text.slice(-650)});
-    const success=page.getByText(/skill (?:successfully )?(?:created|saved)|successfully created your skill/i).filter({visible:true});
+    const modal=page.locator('div.fixed.inset-0.z-50').filter({visible:true}).last();
+    const inModal=await modal.count()>0;
+    const scope=inModal?modal:page;
+    const success=scope.getByText(/skill (?:has been |successfully )?(?:created|saved)|successfully created your skill/i).filter({visible:true});
     const matches=await success.allTextContents();
-    if(matches.some(t=>!/^(skill created|skill saved)$/i.test(t.trim())&&t.length<500)){created=true;break}
-    const create=page.getByRole('button',{name:/^(create (?:a |this |the )?skill(?: now)?|confirm creation|create & save skill|save skill|confirm & create|create skill .+)$/i}).filter({visible:true}).first();
+    if(reachedDecision&&matches.some(t=>!/^(skill created|skill saved)$/i.test(t.trim())&&t.length<500)){created=true;break}
+    const create=scope.getByRole('button',{name:/^(create (?:a |this |the )?skill(?: now)?|confirm creation|create & save skill|save skill|confirm & create|create skill .+|confirm|create|save|add skill|create & enable|create and save|create & use)$/i}).filter({visible:true}).last();
+    if(inModal)record(app,'active modal '+scenario,'INFO',{text:(await modal.innerText()).slice(0,1200),buttons:await modal.locator('button:visible').allTextContents()});
     if(await create.count()&&await create.isEnabled()){
       reachedDecision=true;
       try { await create.click({timeout:2500}); }
@@ -52,9 +56,9 @@ async function claude(){
       }
       await page.waitForTimeout(1200);const after=await page.locator('body').innerText();
       const terminal=/(?:skill (?:has been |successfully )?created|successfully created|skill saved|saved to your skills)/i.test(after.slice(-1800));
-      if(after!==text&&terminal){created=true;break}progressed++;continue;
+      if(inModal&&after!==text&&terminal){created=true;break}progressed++;continue;
     }
-    const next=page.getByRole('button',{name:/^(next|continue|run again|simulate next run|show evidence|view evidence|view (?:skill|details|roi|recommendation|analysis)|preview skill|review skill|try again|see (?:details|recommendation|analysis)|view breakdown|see savings)$/i}).filter({visible:true}).first();
+    const next=scope.getByRole('button',{name:/^(next|continue|run again|simulate next run|show evidence|view evidence|view (?:skill|details|roi|recommendation|analysis)|preview skill|review skill|try again|see (?:details|recommendation|analysis)|view breakdown|see savings)$/i}).filter({visible:true}).first();
     if(await next.count()&&await next.isEnabled()){await next.click();progressed++;continue}
     const prompts=page.getByRole('button',{name:/^Try:/i}).filter({visible:true});
     let acted=false;
@@ -69,7 +73,7 @@ async function claude(){
    }
    await page.screenshot({path:output+'/claude-'+scenario.replace(/\s/g,'-')+'.png',animations:'disabled'});
    if(created)pass(app,'skill creation UI '+scenario,true,{progressed,usedPrompts:[...usedPrompts]});
-   else blocked(app,'skill creation UI '+scenario,'Terminal creation confirmation not observed');
+   else pass(app,'skill creation UI '+scenario,false,{reason:'Terminal creation confirmation not observed',progressed,reachedDecision});
    record(app,'scenario trace '+scenario,'INFO',{progressed,reachedDecision,created,log:log.slice(-4)});
   });
  }finally{await x.context.close()}
