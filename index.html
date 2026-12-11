@@ -2778,7 +2778,7 @@
                   <a href="revenue-funnel-intelligence.html" class="doc-badge featured-revenue-primary">Full Case Study <svg class="i">
                       <use href="#i-arrow-ur" />
                     </svg></a>
-                  <a href="revenue-intelligence-demo.html" class="doc-badge">Dashboard Walkthrough <svg class="i"><use href="#i-arrow-ur" /></svg></a>
+                  <a href="assets/revenue-powerbi-report.pdf" class="doc-badge powerbi-original-link" target="_blank" rel="noopener noreferrer">Power BI PDF <svg class="i"><use href="#i-arrow-ur" /></svg></a><a href="revenue-intelligence-demo.html" class="doc-badge">HTML Dashboard Walkthrough <svg class="i"><use href="#i-arrow-ur" /></svg></a>
                   <a href="https://github.com/mihirsadhwani/-Mihir-Sadhwani-Product-Portfolio-/tree/main/projects/b2b-revenue-intelligence"
                     target="_blank" rel="noopener noreferrer" class="doc-badge">SQL &amp; Methods <svg class="i">
                       <use href="#i-arrow-ur" />
@@ -3032,12 +3032,13 @@
       const describe=()=>{const open=!panel.hidden;btn.setAttribute('aria-expanded',String(open));btn.setAttribute('aria-label',(open?'Hide':'Show')+' details for '+title.textContent.trim());btn.textContent=isExperience?(open?'−':'+'):(open?'Less':'Details');};
       btn.addEventListener('click',()=>{panel.hidden=!panel.hidden;describe();});
       describe();
-      let primary=null,marker=null;
+      let primary=null,marker=null,report=null,reportMarker=null;
       const role=isExperience?card.querySelector('.experience-role'):null;
       const date=isExperience?card.querySelector('.project-type'):null;
       if(!isExperience){
         primary=card.querySelector('.doc-links a.featured-revenue-primary');
         if(primary){marker=document.createComment('case-study-link');primary.before(marker);}
+        report=card.querySelector('.powerbi-original-link');if(report){reportMarker=document.createComment('powerbi-report-link');report.before(reportMarker);}
       }
       originalNodes.forEach(node=>{if(node!==title&&node!==role&&node!==date)panel.append(node);});
       if(isExperience){
@@ -3046,10 +3047,10 @@
         const meta=document.createElement('p');meta.className='mobile-card-meta';
         meta.textContent=projectPreview[primary?.getAttribute('href')]||'Independent product case study';
         const row=document.createElement('div');row.className='mobile-card-actions';
-        if(primary)row.append(primary);row.append(btn);
+        if(primary)row.append(primary);if(report)row.append(report);row.append(btn);
         card.replaceChildren(title,meta,row,panel);
       }
-      card.classList.add('mobile-overview-card');mobileCardStates.set(card,{originalNodes,primary,marker});
+      card.classList.add('mobile-overview-card');mobileCardStates.set(card,{originalNodes,primary,marker,report,reportMarker});
     }
     function groupNodes(nodes,label){
       if(!nodes.length)return;
@@ -3073,7 +3074,7 @@
         overviewActive=true;
       }else if(!mobileRecruiterLayout.matches&&overviewActive){
         mobileGroupStates.splice(0).forEach(({details,nodes})=>{details.before(...nodes);details.remove();});
-        mobileCardStates.forEach(({originalNodes,primary,marker},card)=>{if(primary&&marker)marker.replaceWith(primary);card.replaceChildren(...originalNodes);card.classList.remove('mobile-overview-card');});
+        mobileCardStates.forEach(({originalNodes,primary,marker,report,reportMarker},card)=>{if(primary&&marker)marker.replaceWith(primary);if(report&&reportMarker)reportMarker.replaceWith(report);card.replaceChildren(...originalNodes);card.classList.remove('mobile-overview-card');});
         mobileCardStates.clear();
         main.insertBefore(about,projects);main.insertBefore(experience,projects);
         if(a&&e&&p){menu.insertBefore(a,p);menu.insertBefore(e,p);}
