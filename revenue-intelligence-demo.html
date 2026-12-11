@@ -39,6 +39,35 @@ footer{padding:24px 0;color:var(--muted);font-size:11px}
 @media(max-width:660px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{flex-direction:column;gap:6px}.bar-row{grid-template-columns:minmax(78px,1fr) minmax(0,1.7fr) 53px;gap:7px;font-size:12px}.panel{padding:15px}}
 @media(max-width:390px){.kpis{grid-template-columns:1fr}h1{font-size:24px}}
 @media print{aside,nav,.top a{display:none}.shell{display:block}main{padding:0}[data-view]{display:block!important;page-break-before:always}.panel{break-inside:avoid}body{background:white}}
+
+@media screen and (max-width:768px){
+  aside{padding:10px 16px;gap:9px}
+  .brand{font-size:15px}
+  .brand .logo{width:34px;height:34px;font-size:17px}
+  nav button{min-height:44px;padding:8px 10px;font-size:13px}
+  main{padding:16px}
+  .top{gap:8px;padding-bottom:14px;margin-bottom:14px}
+  .top a,.link{min-height:44px;align-items:center;padding:8px 10px}
+  h1{font-size:clamp(1.5rem,6vw,1.85rem);line-height:1.25;margin:6px 0}
+  h2{font-size:1.2rem}
+  h3{font-size:1.05rem}
+  .disclosure{padding:10px 12px}
+  .hero{padding:16px;gap:9px;margin-bottom:12px;border-radius:12px}
+  .hero strong{font-size:1.25rem;line-height:1.4}
+  .hero p{margin:7px 0}
+  .hero .rate{font-size:1.8rem;line-height:1.2}
+  .kpis{gap:8px;margin:12px 0}
+  .kpi{padding:12px;border-radius:11px;min-width:0}
+  .kpi .value{font-size:1.4rem;margin:6px 0 3px;overflow-wrap:anywhere}
+  .kpi .label,.kpi small{line-height:1.4;overflow-wrap:anywhere}
+  .grid{gap:12px;margin-top:12px}
+  .panel{padding:13px}
+  .bars{gap:10px;margin-top:12px}
+  .note{padding:10px;margin-top:10px}
+  footer{padding:16px 0}
+}
+@media screen and (min-width:360px) and (max-width:660px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </style></head><body><div class="shell">
 <aside><a class="brand" href="index.html#projects"><span class="logo">BI</span><span>B2B<small>REVENUE INTELLIGENCE</small></span></a>
 <nav role="tablist" aria-label="Analytics views"><button type="button" role="tab" id="tab-overview" data-tab="overview" aria-selected="true" aria-controls="view-overview">01 Executive Overview</button><button type="button" role="tab" id="tab-funnel" data-tab="funnel" aria-selected="false" aria-controls="view-funnel">02 Funnel Diagnostics</button><button type="button" role="tab" id="tab-segments" data-tab="segments" aria-selected="false" aria-controls="view-segments">03 Channel &amp; Segments</button><button type="button" role="tab" id="tab-meetings" data-tab="meetings" aria-selected="false" aria-controls="view-meetings">04 Meetings &amp; Pipeline</button><button type="button" role="tab" id="tab-methods" data-tab="methods" aria-selected="false" aria-controls="view-methods">05 Methodology</button></nav>

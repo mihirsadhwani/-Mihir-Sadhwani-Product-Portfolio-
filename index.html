@@ -2178,6 +2178,90 @@
     .experience-card .project-insight { display:block; }
     @media (max-width: 680px) { .experience-grid,.compact-grid {grid-template-columns:minmax(0,1fr);} }
     
+
+    /* Mobile recruiter layout; desktop styles remain unchanged. */
+    .contact-mobile { display:none; }
+    @media screen and (max-width:768px) {
+      :root { --pad-y:32px; }
+      .container { padding-left:16px; padding-right:16px; }
+      .hero-wrap { min-height:0; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; align-items:start; text-align:left; padding:20px 16px 24px; }
+      .hero-copy,.hero-contacts { display:contents; }
+      .hero-avatar { grid-area:1 / 1 / 4 / 2; width:min(100%,104px); aspect-ratio:.9; margin:0; order:0; align-self:center; justify-self:center; }
+      .hero-avatar::before,.hero-avatar::after,.hero .blob,.hero .float-chip { display:none; }
+      .portrait-stage { border-radius:16px; box-shadow:var(--shadow-sm); }
+      .hero .fade1,.hero .fade2,.hero .fade3,.hero .fade4,.hero .fade5,.hero-avatar.fade3 { animation:none; opacity:1; transform:none; }
+      .hero-badge { grid-column:2/-1; grid-row:1; justify-self:start; align-self:end; margin:0; padding:4px 8px; font-size:.64rem; line-height:1.35; gap:.3rem; }
+      .hero-greeting { grid-column:2/-1; grid-row:2; font-size:.85rem; line-height:1.25; }
+      .hero-name { grid-column:2/-1; grid-row:3; font-size:clamp(1.75rem,7vw,2.3rem); line-height:1.13; letter-spacing:-.04em; margin:0; color:var(--ink); background:none; overflow-wrap:normal; }
+      .hero-name span { display:inline; }
+      .hero-headline { grid-column:1/-1; grid-row:4; margin:8px 0 0; font-size:clamp(1.03rem,4.3vw,1.25rem); line-height:1.45; max-width:none; }
+      .hero-sub { grid-column:1/-1; grid-row:5; margin:0 0 4px; max-width:none; font-size:.94rem; line-height:1.58; }
+      .hero-contacts .contact-chip { min-height:44px; width:100%; max-width:none; min-width:0; padding:7px 9px; margin:0; justify-content:center; text-align:center; font-size:.83rem; line-height:1.35; box-shadow:none; }
+      .hero-contacts .contact-chip[href^="mailto:"] { grid-row:6; grid-column:1/3; }
+      .hero-contacts .contact-chip[href*="linkedin.com"] { grid-row:6; grid-column:3/-1; }
+      .hero-contacts .contact-chip[href$=".pdf"] { grid-row:7; grid-column:1/3; border-color:var(--ink); color:var(--ink); }
+      .hero-copy>.btn-primary { grid-row:7; grid-column:3/-1; min-height:44px; width:100%; min-width:0; padding:9px 8px; font-size:.83rem; line-height:1.35; text-align:center; box-shadow:0 4px 12px rgba(0,0,0,.12); }
+      .hero-copy>.btn-primary .i { flex-shrink:0; }
+      .hero-contacts .contact-full { display:none; }
+      .hero-contacts .contact-mobile { display:inline; }
+      .marquee { display:none; }
+      .js .reveal { opacity:1; transform:none; transition:none; }
+      .mobile-menu { max-height:calc(100svh - 64px); overflow-y:auto; padding:8px 16px 12px; }
+      .mobile-menu a { min-height:44px; padding:8px 12px; }
+      main section[id] { scroll-margin-top:72px; }
+      .section-header { gap:.55rem; margin-bottom:16px; }
+      .section-title { font-size:clamp(1.42rem,5.8vw,1.75rem); line-height:1.25; }
+      .section-label-pill { margin:0; }
+      .skills-intro { font-size:.94rem; line-height:1.65; margin-bottom:16px; }
+      .about-grid { gap:18px; }
+      .skills-row { gap:7px; }
+      .skill-card { font-size:.83rem; padding:7px 9px; }
+      .interests { margin-top:20px; }
+      .interest-item,.cred-item { gap:10px; padding:9px 0; }
+      .cred-card,.quote-card { padding:16px; border-radius:16px; }
+      .about-right,.experience-grid,.compact-grid,.flagship-list { gap:12px; }
+      .project-card,.featured-revenue,.experience-card,.compact-project { min-width:0; padding:14px; gap:9px; border-radius:16px; }
+      .project-card h3,.featured-revenue h3,.experience-card h3 { font-size:clamp(1.05rem,4.6vw,1.25rem); line-height:1.32; overflow-wrap:anywhere; }
+      .project-tagline,.featured-revenue .project-tagline { font-size:.9rem; line-height:1.58; }
+      .project-header { gap:8px; align-items:flex-start; flex-wrap:nowrap; }
+      .project-type { font-size:.66rem; padding:4px 8px; letter-spacing:.035em; line-height:1.4; overflow-wrap:anywhere; }
+      .experience-card .project-type { align-self:flex-start; text-align:left; }
+      .experience-role { font-size:.88rem; line-height:1.4; }
+      .tile.sm { width:36px; height:36px; min-width:36px; border-radius:10px; font-size:1rem; }
+      .featured-revenue-stats { gap:7px; grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .featured-revenue-stats>div { padding:9px; border-radius:10px; }
+      .featured-revenue-stats strong { font-size:1.3rem; line-height:1.18; }
+      .featured-revenue-stats span { font-size:.75rem; line-height:1.35; margin-top:4px; overflow-wrap:anywhere; }
+      .tags { gap:5px; }
+      .tag { padding:4px 8px; font-size:.7rem; line-height:1.35; }
+      .project-insight { padding:10px 11px; gap:7px; font-size:.85rem; line-height:1.58; }
+      .project-footer { gap:8px; padding-top:10px; align-items:flex-start; }
+      .project-tools,.doc-links { gap:6px; }
+      .doc-links { width:100%; }
+      .doc-badge { min-height:44px; font-size:.78rem; padding:7px 10px; line-height:1.3; max-width:100%; white-space:normal; overflow-wrap:anywhere; }
+      .doc-badge .i { flex-shrink:0; }
+      .built-label { margin-bottom:12px; }
+      .built-label.second { margin-top:25px; }
+      .car-head { margin-top:28px!important; gap:8px; }
+      .car-track { padding:8px 4px 16px; }
+      .car-btn { width:44px; height:44px; }
+      .car-progress { margin-bottom:10px; }
+      .connect-inner-border { padding:16px; border-radius:18px; }
+      .connect-grid { gap:16px; }
+      .connect-text p { font-size:.94rem; line-height:1.6; margin-bottom:14px; }
+      .connect-btn { min-height:44px; padding:10px 12px; }
+      .connect-inner-border::before { animation:none; }
+      footer { padding-top:28px; }
+      .footer-grid { gap:20px; padding-bottom:20px; }
+      .footer-brand p { margin-top:8px; line-height:1.65; }
+      .footer-bottom { padding:14px 0; }
+      .to-top { min-height:44px; }
+    }
+    @media screen and (min-width:621px) and (max-width:768px) {
+      .hero-wrap { column-gap:12px; }
+      .hero-avatar { width:104px; justify-self:end; margin-right:12px; }
+      .featured-revenue-stats { grid-template-columns:repeat(4,minmax(0,1fr)); }
+    }
 </style>
 </head>
 
@@ -2404,9 +2488,9 @@
         <p class="hero-headline fade3">Turning user problems into evidence-driven product decisions.</p>
         <p class="hero-sub fade3">MBA graduate and NextLeap Product Management Top Fellow with experience in market strategy, customer issue resolution and analytics. I bring product discovery, AI product development and growth analytics together to make better decisions.</p>
         <div class="hero-contacts fade4">
-          <a href="mailto:sadhwanimihir518@gmail.com" class="contact-chip"><svg class="i">
+          <a href="mailto:sadhwanimihir518@gmail.com" class="contact-chip" aria-label="Email sadhwanimihir518@gmail.com"><svg class="i">
               <use href="#i-mail" />
-            </svg>sadhwanimihir518@gmail.com</a>
+            </svg><span class="contact-full">sadhwanimihir518@gmail.com</span><span class="contact-mobile">Email</span></a>
           
           <a href="https://www.linkedin.com/in/mihir-sadhwani-ms812" target="_blank" class="contact-chip" rel="noopener noreferrer"><svg
               class="i">
@@ -2868,6 +2952,24 @@
 
   <script>
     document.documentElement.classList.add('js');
+    // Reorder existing DOM nodes at the mobile breakpoint; no duplicates.
+    const mobileRecruiterLayout=window.matchMedia('(max-width: 768px)');
+    function applyRecruiterOrder(){
+      const main=document.querySelector('main'), about=document.getElementById('about'), experience=document.getElementById('experience'), projects=document.getElementById('projects'), menu=document.getElementById('mobileMenu');
+      if(!main||!about||!experience||!projects||!menu)return;
+      const a=menu.querySelector('a[href="#about"]'), e=menu.querySelector('a[href="#experience"]'), p=menu.querySelector('a[href="#projects"]');
+      if(mobileRecruiterLayout.matches){
+        main.insertBefore(projects,about);main.insertBefore(experience,about);
+        if(a&&e&&p){menu.insertBefore(p,a);menu.insertBefore(e,a);}
+      }else{
+        main.insertBefore(about,projects);main.insertBefore(experience,projects);
+        if(a&&e&&p){menu.insertBefore(a,p);menu.insertBefore(e,p);}
+      }
+    }
+    applyRecruiterOrder();
+    if(mobileRecruiterLayout.addEventListener)mobileRecruiterLayout.addEventListener('change',applyRecruiterOrder);
+    else if(mobileRecruiterLayout.addListener)mobileRecruiterLayout.addListener(applyRecruiterOrder);
+
 
     /* ── real technology logos (monochrome SVGs: Simple Icons + LobeHub) ── */
     var SI = 'https://cdn.simpleicons.org/';
