@@ -35,10 +35,40 @@ if(name==='home'&&width<=390){
     const rect=s=>document.querySelector(s).getBoundingClientRect();
     const links=[...document.querySelectorAll('.hero-contacts a,.hero-copy>.btn-primary')];
     const a=rect('.hero-copy>.btn-primary'),r=rect('.hero-avatar'),first=rect('.flagship-list article');
-    return {viewportHeight:innerHeight,heroHeight:Math.round(rect('.hero-wrap').height),ctaBottom:Math.round(a.bottom),resumeBottom:Math.round(rect('.hero-contacts a[href$=".pdf"]').bottom),portraitWidth:Math.round(r.width),projectTop:Math.round(rect('#projects').top),firstCardHeight:Math.round(first.height),pageHeight:document.documentElement.scrollHeight,touchHeights:links.map(el=>Math.round(el.getBoundingClientRect().height)),sectionOrder:[...document.querySelectorAll('main>section[id]')].map(el=>el.id),heroFont:getComputedStyle(document.querySelector('.hero-name')).fontSize,bodyFont:getComputedStyle(document.querySelector('.hero-sub')).fontSize,gridColumns:getComputedStyle(document.querySelector('.featured-revenue-stats')).gridTemplateColumns};
+    return {viewportHeight:innerHeight,heroHeight:Math.round(rect('.hero-wrap').height),ctaBottom:Math.round(a.bottom),resumeBottom:Math.round(rect('.hero-contacts a[href$=".pdf"]').bottom),portraitWidth:Math.round(r.width),experienceTop:Math.round(rect('#experience').top),projectTop:Math.round(rect('#projects').top),firstCardHeight:Math.round(first.height),pageHeight:document.documentElement.scrollHeight,touchHeights:links.map(el=>Math.round(el.getBoundingClientRect().height)),sectionOrder:[...document.querySelectorAll('main>section[id]')].map(el=>el.id),heroFont:getComputedStyle(document.querySelector('.hero-name')).fontSize,bodyFont:getComputedStyle(document.querySelector('.hero-sub')).fontSize,collapsedCards:document.querySelectorAll('.mobile-card-details[hidden]').length,collapsedGroups:document.querySelectorAll('details.mobile-group:not([open])').length};
   });
-  check('mobile-first-screen@'+width,m.ctaBottom<=m.viewportHeight+2&&m.resumeBottom<=m.viewportHeight+2&&m.portraitWidth<=110&&m.touchHeights.length===4&&m.touchHeights.every(h=>h>=44)&&m.sectionOrder.join(',')==='projects,experience,about,connect'&&m.gridColumns.split(' ').length===2,m);
+  check('mobile-first-screen@'+width,m.ctaBottom<=m.viewportHeight+2&&m.resumeBottom<=m.viewportHeight+2&&m.portraitWidth<=110&&m.touchHeights.length===4&&m.touchHeights.every(h=>h>=44)&&m.sectionOrder.join(',')==='experience,projects,about,connect'&&m.experienceTop<=560&&m.firstCardHeight<=230&&m.pageHeight<=(width===320?4000:3500)&&m.collapsedCards===13&&m.collapsedGroups===2,m);
   await page.screenshot({path:'qa-output/home-'+width+'-first-screen.png',animations:'disabled'});
+  if(width===390){
+    const firstExperience=page.locator('#experience .experience-card').first();
+    const expToggle=firstExperience.locator('.mobile-disclose');
+    await expToggle.click();
+    check('iphone-experience-disclosure',await expToggle.getAttribute('aria-expanded')==='true'&&await firstExperience.locator('.mobile-card-details .project-tagline').isVisible());
+    await expToggle.click();
+    const flagship=page.locator('.flagship-list article').first();
+    const projToggle=flagship.locator('.mobile-disclose');
+    const originalHeight=await flagship.evaluate(el=>el.getBoundingClientRect().height);
+    await projToggle.click();
+    const expandedHeight=await flagship.evaluate(el=>el.getBoundingClientRect().height);
+    check('iphone-project-disclosure',expandedHeight>originalHeight&&await flagship.locator('.featured-revenue-stats').isVisible()&&await flagship.locator('a[href="claude-skills-decision-intelligence.html"]').isVisible(),{originalHeight,expandedHeight});
+    await projToggle.click();
+    const more=page.locator('#projects details.mobile-group');
+    await more.locator('summary').click();
+    const allProjectsVisible=await more.locator('.mobile-overview-card').count()===6&&await more.locator('a[href="eazydiner-product-teardown.html"]').isVisible();
+    check('iphone-more-projects',allProjectsVisible);
+    await more.locator('summary').click();
+    const about=page.locator('#about details.mobile-group');
+    await about.locator('summary').click();
+    check('iphone-about-disclosure',await about.locator('.skills-row').isVisible()&&await about.locator('.cred-card').isVisible());
+    await about.locator('summary').click();
+    await page.setViewportSize({width:1440,height:900});
+    await page.waitForTimeout(300);
+    const restored=await page.evaluate(()=>({order:[...document.querySelectorAll('main>section[id]')].map(el=>el.id).join(','),wrappers:document.querySelectorAll('.mobile-overview-card,.mobile-group').length,originalLinks:document.querySelectorAll('.flagship-list .project-footer .featured-revenue-primary').length,visibleStats:!!document.querySelector('.flagship-list .featured-revenue-stats').getBoundingClientRect().height}));
+    check('mobile-to-desktop-restoration',restored.order==='about,experience,projects,connect'&&restored.wrappers===0&&restored.originalLinks===3&&restored.visibleStats,restored);
+    await page.setViewportSize({width,height:heights[width]});
+    await page.waitForTimeout(300);
+    check('desktop-to-mobile-restoration',await page.locator('.mobile-overview-card').count()===13&&await page.locator('details.mobile-group:not([open])').count()===2);
+  }
   if(width===375){
     const burger=page.locator('#burger');
     await burger.click();
@@ -47,7 +77,7 @@ if(name==='home'&&width<=390){
     const first=await menu.locator('a').first().getAttribute('href');
     await menu.locator('a[href="#projects"]').click();
     const closed=await burger.getAttribute('aria-expanded');
-    check('mobile-menu-project-navigation',open==='true'&&first==='#projects'&&closed==='false'&&new URL(page.url()).hash==='#projects',{open,first,closed,url:page.url()});
+    check('mobile-menu-project-navigation',open==='true'&&first==='#experience'&&closed==='false'&&new URL(page.url()).hash==='#projects',{open,first,closed,url:page.url()});
   }
 }
 if(!['home','walkthrough'].includes(name)&&width===375){
