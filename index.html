@@ -2286,6 +2286,13 @@
       .mobile-overview-card .mobile-card-meta { font-size:.82rem; line-height:1.45; color:var(--mid); margin:0; overflow-wrap:anywhere; }
       .mobile-overview-card .mobile-card-actions { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
       .mobile-overview-card .mobile-card-actions>.doc-badge { flex:1; min-height:44px; justify-content:center; margin:0; }
+      /* Match the other flagship cards: primary and Details share the first row.
+         Keep the original Power BI report visible as a separate secondary action. */
+      .mobile-overview-card[aria-labelledby="featured-revenue-title"] .mobile-card-actions { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px; }
+      .mobile-overview-card[aria-labelledby="featured-revenue-title"] .mobile-card-actions>.featured-revenue-primary { grid-column:1; grid-row:1; min-width:0; white-space:nowrap; text-align:center; }
+      .mobile-overview-card[aria-labelledby="featured-revenue-title"] .mobile-card-actions>.mobile-disclose { grid-column:2; grid-row:1; }
+      .mobile-overview-card[aria-labelledby="featured-revenue-title"] .mobile-card-actions>.powerbi-original-link { grid-column:1/-1; grid-row:2; width:100%; text-align:center; white-space:nowrap; }
+
       .mobile-overview-card .mobile-disclose { font:inherit; font-size:.8rem; color:var(--ink); background:#fff; border:1px solid var(--line-strong); border-radius:999px; min-height:44px; padding:7px 12px; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:5px; }
       .mobile-disclose:focus-visible,.mobile-group>summary:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
       .mobile-card-details[hidden] { display:none!important; }
