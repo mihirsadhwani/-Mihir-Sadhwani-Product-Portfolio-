@@ -42,7 +42,7 @@ if(name==='home'&&width<=390){
     const a=rect('.hero-copy>.btn-primary'),r=rect('.hero-avatar'),first=rect('.flagship-list article');
     return {viewportHeight:innerHeight,heroHeight:Math.round(rect('.hero-wrap').height),ctaBottom:Math.round(a.bottom),resumeBottom:Math.round(rect('.hero-contacts a[href$=".pdf"]').bottom),portraitWidth:Math.round(r.width),experienceTop:Math.round(rect('#experience').top),projectTop:Math.round(rect('#projects').top),firstCardHeight:Math.round(first.height),pageHeight:document.documentElement.scrollHeight,touchHeights:links.map(el=>Math.round(el.getBoundingClientRect().height)),sectionOrder:[...document.querySelectorAll('main>section[id]')].map(el=>el.id),heroFont:getComputedStyle(document.querySelector('.hero-name')).fontSize,bodyFont:getComputedStyle(document.querySelector('.hero-sub')).fontSize,collapsedCards:document.querySelectorAll('.mobile-card-details[hidden]').length,collapsedGroups:document.querySelectorAll('details.mobile-group:not([open])').length};
   });
-  check('mobile-first-screen@'+width,m.ctaBottom<=m.viewportHeight+2&&m.resumeBottom<=m.viewportHeight+2&&m.portraitWidth<=110&&m.touchHeights.length===4&&m.touchHeights.every(h=>h>=44)&&m.sectionOrder.join(',')==='experience,projects,about,connect'&&m.experienceTop<=560&&m.firstCardHeight<=230&&m.pageHeight<=(width===320?4000:3500)&&m.collapsedCards===13&&m.collapsedGroups===2,m);
+  check('mobile-first-screen@'+width,m.ctaBottom<=m.viewportHeight+2&&m.resumeBottom<=m.viewportHeight+2&&m.portraitWidth<=110&&m.touchHeights.length===4&&m.touchHeights.every(h=>h>=44)&&m.sectionOrder.join(',')==='experience,projects,about,connect'&&m.experienceTop<=560&&m.firstCardHeight<=230&&m.pageHeight<=(width===320?4000:3650)&&m.collapsedCards===13&&m.collapsedGroups===4,m);
   const portrait=await page.evaluate(()=>{const img=document.querySelector('.hero-portrait'),stage=document.querySelector('.portrait-stage'),i=img.getBoundingClientRect(),s=stage.getBoundingClientRect(),css=getComputedStyle(img);return {fit:css.objectFit,position:css.objectPosition,loaded:img.complete&&img.naturalWidth>0,inside:i.top>=s.top-1&&i.bottom<=s.bottom+1&&i.left>=s.left-1&&i.right<=s.right+1,imgWidth:i.width,imgHeight:i.height,frameWidth:s.width,frameHeight:s.height};});
   check('mobile-portrait-contained@'+width,portrait.loaded&&portrait.fit==='contain'&&portrait.inside,portrait);
   await page.screenshot({path:'qa-output/home-'+width+'-first-screen.png',animations:'disabled'});
@@ -64,17 +64,25 @@ if(name==='home'&&width<=390){
     const allProjectsVisible=await more.locator('.mobile-overview-card').count()===6&&await more.locator('a[href="eazydiner-product-teardown.html"]').isVisible();
     check('iphone-more-projects',allProjectsVisible);
     await more.locator('summary').click();
-    const about=page.locator('#about details.mobile-group');
-    await about.locator('summary').click();
-    check('iphone-about-disclosure',await about.locator('.skills-row').isVisible()&&await about.locator('.cred-card').isVisible());
-    await about.locator('summary').click();
+    const about=page.locator('#about .mobile-about-group');
+    const skills=about.nth(0),education=about.nth(1),interests=about.nth(2);
+    await skills.locator('summary').click();
+    const skillHeight=await skills.boundingBox();
+    check('iphone-about-skills',await skills.locator('.skill-card:visible').count()===10&&await about.locator('summary').count()===3&&skillHeight.height<=370,{height:skillHeight.height});
+    await education.locator('summary').click();
+    const eduHeight=await education.boundingBox();
+    check('iphone-about-education',await education.locator('.cred-item:visible').count()===3&&!(await skills.getAttribute('open')!==null)&&eduHeight.height<=300,{height:eduHeight.height});
+    await interests.locator('summary').click();
+    check('iphone-about-interests',await interests.locator('.interest-item:visible').count()===4&&await interests.locator('.quote-card').isVisible()&&await education.getAttribute('open')===null);
+    await interests.locator('summary').click();
+    check('iphone-about-all-collapsed',await page.locator('#about details[open]').count()===0);
     await page.setViewportSize({width:1440,height:900});
     await page.waitForTimeout(300);
     const restored=await page.evaluate(()=>({order:[...document.querySelectorAll('main>section[id]')].map(el=>el.id).join(','),wrappers:document.querySelectorAll('.mobile-overview-card,.mobile-group').length,originalLinks:document.querySelectorAll('.flagship-list .project-footer .featured-revenue-primary').length,visibleStats:!!document.querySelector('.flagship-list .featured-revenue-stats').getBoundingClientRect().height}));
     check('mobile-to-desktop-restoration',restored.order==='about,experience,projects,connect'&&restored.wrappers===0&&restored.originalLinks===3&&restored.visibleStats,restored);
     await page.setViewportSize({width,height:heights[width]});
     await page.waitForTimeout(300);
-    check('desktop-to-mobile-restoration',await page.locator('.mobile-overview-card').count()===13&&await page.locator('details.mobile-group:not([open])').count()===2);
+    check('desktop-to-mobile-restoration',await page.locator('.mobile-overview-card').count()===13&&await page.locator('details.mobile-group:not([open])').count()===4);
   }
   if(width===375){
     const burger=page.locator('#burger');

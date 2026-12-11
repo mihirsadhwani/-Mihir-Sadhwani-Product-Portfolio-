@@ -2320,6 +2320,27 @@
       .built-label { margin-bottom:8px; }
       #about .section-title { font-size:1.23rem; }
       #about .mobile-group-body .skills-intro { margin-bottom:12px; }
+      #about .about-grid[hidden] { display:none!important; }
+      #about .mobile-about-accordion { display:grid;gap:7px; }
+      #about .mobile-about-group { margin:0; }
+      #about .mobile-about-group>summary { min-height:44px;padding:9px 12px; }
+      #about .mobile-about-group .mobile-group-body { padding:9px 12px; }
+      #about .mobile-about-group .skills-row { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px; }
+      #about .mobile-about-group .skill-card { min-width:0;gap:5px;padding:7px 6px;font-size:.79rem;line-height:1.35;border-radius:8px;box-shadow:none;overflow-wrap:anywhere; }
+      #about .mobile-about-group .skill-card .ic { width:18px;height:18px;flex:0 0 18px;font-size:.7rem; }
+      #about .mobile-about-group .cred-card { padding:0;border:0;box-shadow:none;border-radius:0; }
+      #about .mobile-about-group .block-title { display:none; }
+      #about .mobile-about-group .cred-item { padding:8px 0;gap:8px; }
+      #about .mobile-about-group .cred-item .ic { width:30px;height:30px;border-radius:8px;font-size:.85rem; }
+      #about .mobile-about-group .cred-label { font-size:.86rem;line-height:1.4; }
+      #about .mobile-about-group .cred-value { font-size:.79rem;line-height:1.4; }
+      #about .mobile-about-group .interests { margin:0; }
+      #about .mobile-about-group .interest-item { font-size:.83rem;line-height:1.45;padding:7px 0;gap:7px; }
+      #about .mobile-about-group .interest-item .ic { width:24px;height:24px;flex:0 0 24px;font-size:.8rem; }
+      #about .mobile-about-group .skills-intro { margin:10px 0;font-size:.83rem;line-height:1.5; }
+      #about .mobile-about-group .quote-card { padding:12px;box-shadow:none;border-radius:10px; }
+      #about .mobile-about-group .quote-card p { font-size:.85rem;line-height:1.5; }
+
       .connect-grid { gap:12px; }
     }
 </style>
@@ -3016,6 +3037,7 @@
     const mobileRecruiterLayout=window.matchMedia('(max-width: 768px)');
     const mobileCardStates=new Map();
     const mobileGroupStates=[];
+    let mobileAboutState=null;
     let overviewActive=false;
     const projectPreview={
       'claude-skills-decision-intelligence.html':'Product discovery · 17 interviews, 9 wireframes, working MVP',
@@ -3067,6 +3089,32 @@
       details.append(summary,content);nodes[0].before(details);nodes.forEach(n=>content.append(n));
       mobileGroupStates.push({details,nodes});
     }
+    function compactAbout(about){
+      const grid=about.querySelector('.about-grid'),intro=about.querySelector('.skills-intro');
+      const skills=about.querySelector('.skills-row'),education=about.querySelector('.cred-card'),interests=about.querySelector('.interests'),quote=about.querySelector('.quote-card');
+      if(!grid||!intro||!skills||!education||!interests||!quote)return;
+      const wrapper=document.createElement('div');wrapper.className='mobile-about-accordion';
+      grid.before(wrapper);
+      const moves=[];
+      const sections=[];
+      const add=(label,nodes)=>{
+        const group=document.createElement('details');group.className='mobile-group mobile-about-group';
+        const summary=document.createElement('summary');summary.textContent=label;
+        const content=document.createElement('div');content.className='mobile-group-body';
+        group.append(summary,content);wrapper.append(group);sections.push(group);
+        nodes.forEach(node=>{const marker=document.createComment('about-original-position');node.before(marker);moves.push({marker,node});content.append(node);});
+        summary.addEventListener('click',()=>{if(!group.open)sections.forEach(other=>{if(other!==group)other.open=false;});});
+      };
+      add('Skills (10)',[skills]);add('Education & credentials (3)',[education]);add('Interests & approach',[interests,intro,quote]);
+      grid.hidden=true;
+      mobileAboutState={wrapper,grid,moves};
+    }
+    function restoreAbout(){
+      if(!mobileAboutState)return;
+      const {wrapper,grid,moves}=mobileAboutState;
+      moves.forEach(({marker,node})=>marker.replaceWith(node));
+      grid.hidden=false;wrapper.remove();mobileAboutState=null;
+    }
     function applyRecruiterOrder(){
       const main=document.querySelector('main'),about=document.getElementById('about'),experience=document.getElementById('experience'),projects=document.getElementById('projects'),menu=document.getElementById('mobileMenu');
       if(!main||!about||!experience||!projects||!menu)return;
@@ -3077,9 +3125,10 @@
         const cards=[...experience.querySelectorAll('.experience-card'),...projects.querySelectorAll('.project-card')];
         cards.forEach((card,i)=>compactCard(card,i,card.classList.contains('experience-card')));
         groupNodes([projects.querySelector('.built-label.second'),projects.querySelector('.compact-grid'),projects.querySelector('#carousel')].filter(Boolean),'More projects & teardowns (6)');
-        groupNodes([about.querySelector('.skills-intro'),about.querySelector('.about-grid')].filter(Boolean),'Skills, education & interests');
+        compactAbout(about);
         overviewActive=true;
       }else if(!mobileRecruiterLayout.matches&&overviewActive){
+        restoreAbout();
         mobileGroupStates.splice(0).forEach(({details,nodes})=>{details.before(...nodes);details.remove();});
         mobileCardStates.forEach(({originalNodes,primary,marker,report,reportMarker},card)=>{if(primary&&marker)marker.replaceWith(primary);if(report&&reportMarker)reportMarker.replaceWith(report);card.replaceChildren(...originalNodes);card.classList.remove('mobile-overview-card');});
         mobileCardStates.clear();
