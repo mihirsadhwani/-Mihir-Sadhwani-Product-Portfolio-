@@ -2,15 +2,15 @@
 (function(){
 'use strict';
 var projects=[
- ['claude-skills-decision-intelligence.html','Claude Skills',['product','ai']],
- ['mutual-fund-ai-reliability.html','MF Facts',['ai','analytics']],
- ['revenue-funnel-intelligence.html','Revenue Intelligence',['analytics']],
- ['chatgpt-voice-input-india.html','ChatGPT Voice',['product','ai']],
- ['app-review-weekly-pulse.html','App Review Weekly Pulse',['ai','analytics']],
- ['cricbuzz-engagement-retention.html','Cricbuzz',['product']],
- ['ecommerce-category-intelligence.html','E-commerce Intelligence',['product','analytics']],
- ['n8n-product-teardown.html','n8n',['product']],
- ['eazydiner-product-teardown.html','EazyDiner',['product']]
+ ['claude-skills-decision-intelligence.html','Claude Skills'],
+ ['mutual-fund-ai-reliability.html','MF Facts'],
+ ['revenue-funnel-intelligence.html','Revenue Intelligence'],
+ ['chatgpt-voice-input-india.html','ChatGPT Voice'],
+ ['app-review-weekly-pulse.html','App Review Weekly Pulse'],
+ ['cricbuzz-engagement-retention.html','Cricbuzz'],
+ ['ecommerce-category-intelligence.html','E-commerce Intelligence'],
+ ['n8n-product-teardown.html','n8n'],
+ ['eazydiner-product-teardown.html','EazyDiner']
 ];
 var home=document.body.classList.contains('editorial-home');
 var casePage=document.body.classList.contains('editorial-case');
@@ -44,27 +44,20 @@ if(home){
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus();}});
  }
  if(nav){var quick=element('div','ux-quicknav');quick.setAttribute('aria-label','Quick section navigation');[['Work','#projects'],['Experience','#experience'],['About','#about'],['Résumé','../assets/mihir-sadhwani-resume.pdf']].forEach(function(x){var a=element('a','',x[0]);a.href=x[1];if(x[0]==='Résumé'){a.target='_blank';a.rel='noopener noreferrer';}quick.appendChild(a);});nav.appendChild(quick);}
- var section=document.getElementById('projects'), extra=document.querySelector('.vp-more-wrap'), feature=document.querySelector('.vp-featured'), allCards=Array.from(document.querySelectorAll('.vp-featured .vp-project,.vp-more .vp-mini'));
- var extraDetails=null,extraSummary=null,selected='all',filterButtons=[],countEl,subtitle=section&&section.querySelector('.vp-section-head p:last-child'),originalSubtitle=subtitle&&subtitle.textContent;
+ var extra=document.querySelector('.vp-more-wrap'), allCards=Array.from(document.querySelectorAll('.vp-featured .vp-project,.vp-more .vp-mini'));
+ var extraDetails=null,extraSummary=null;
  if(extra){extraDetails=element('details','ux-more');extraSummary=element('summary','','More projects & teardowns (6)');extra.parentNode.insertBefore(extraDetails,extra);extraDetails.append(extraSummary,extra);}
  function findProject(card){var a=Array.from(card.querySelectorAll('a[href]')).find(function(x){return projects.some(function(p){return p[0]===routeName(x);});});return a?projects.find(function(p){return p[0]===routeName(a);}):null;}
- allCards.forEach(function(card){var p=findProject(card);if(p){card.dataset.uxCategories=p[2].join(' ');card.classList.add('ux-card');card.addEventListener('click',function(e){if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.target.closest('a,button,input,summary,select,textarea')||String(window.getSelection()).trim())return;location.href=p[0];});}});
- function filter(key,forceExpanded){selected=key;var featuredCount=0,extraCount=0;allCards.forEach(function(card){var show=key==='all'||(card.dataset.uxCategories||'').split(' ').includes(key);card.hidden=!show;if(show){if(card.classList.contains('vp-mini'))extraCount++;else featuredCount++;}});
- filterButtons.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.filter===key));});
- if(feature)feature.hidden=featuredCount===0;
- if(extraDetails){extraDetails.hidden=extraCount===0;extraSummary.textContent='More projects & teardowns ('+extraCount+')';extraDetails.open=typeof forceExpanded==='boolean'?forceExpanded:key!=='all'&&extraCount>0;}
- if(subtitle)subtitle.textContent=key==='all'?originalSubtitle:featuredCount+' featured and '+extraCount+' additional '+(featuredCount+extraCount===1?'project.':'projects.');
- if(countEl)countEl.textContent=(featuredCount+extraCount)+' '+(featuredCount+extraCount===1?'project':'projects');}
- if(section&&feature){var filters=element('div','ux-filterbar'), group=element('div','ux-filterset');group.setAttribute('role','group');group.setAttribute('aria-label','Filter projects');[['All','all'],['Product','product'],['AI','ai'],['Analytics','analytics']].forEach(function(x){var b=button('',x[0]);b.dataset.filter=x[1];b.addEventListener('click',function(){filter(x[1]);});group.appendChild(b);filterButtons.push(b);});countEl=element('span','ux-filter-count','');countEl.setAttribute('role','status');filters.append(group,countEl);feature.parentNode.insertBefore(filters,feature);filter('all');}
+ allCards.forEach(function(card){var p=findProject(card);if(p){card.classList.add('ux-card');card.addEventListener('click',function(e){if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.target.closest('a,button,input,summary,select,textarea')||String(window.getSelection()).trim())return;location.href=p[0];});}});
  var saved=safeGet('portfolio-ux-preview-v1');
  var fromCase=new URLSearchParams(location.search).get('return')==='1';
  var navigation=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
  var restore=!!(saved&&(fromCase||(navigation&&navigation.type==='back_forward'))&&Date.now()-saved.time<86400000);
- if(restore){filter(['all','product','ai','analytics'].includes(saved.filter)?saved.filter:'all',!!saved.expanded);
+ if(restore){if(extraDetails)extraDetails.open=!!saved.expanded;
  var returnTo=function(){if(Number.isFinite(saved.scroll))window.scrollTo({top:saved.scroll,behavior:'instant'});};
  requestAnimationFrame(function(){requestAnimationFrame(returnTo);});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(returnTo);}
- document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&projects.some(function(p){return p[0]===routeName(a);}))safeSet('portfolio-ux-preview-v1',{scroll:window.scrollY,filter:selected,expanded:!!(extraDetails&&extraDetails.open),time:Date.now()});},true);
- window.addEventListener('pagehide',function(){safeSet('portfolio-ux-preview-v1',{scroll:window.scrollY,filter:selected,expanded:!!(extraDetails&&extraDetails.open),time:Date.now()});});
+ document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&projects.some(function(p){return p[0]===routeName(a);}))safeSet('portfolio-ux-preview-v1',{scroll:window.scrollY,expanded:!!(extraDetails&&extraDetails.open),time:Date.now()});},true);
+ window.addEventListener('pagehide',function(){safeSet('portfolio-ux-preview-v1',{scroll:window.scrollY,expanded:!!(extraDetails&&extraDetails.open),time:Date.now()});});
  activateSections(Array.from(document.querySelectorAll('.vp-nav a[href^="#"]')),['top','projects','experience','about','connect'],function(){return nav?nav.getBoundingClientRect().height:0;});
 }
 if(casePage){
